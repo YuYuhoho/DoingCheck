@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand Palette -->
+    <color name="brand_primary">#3F51B5</color>
+    <color name="brand_primary_dark">#303F9F</color>
+    <color name="brand_primary_container">#E8EAF6</color>
+    <color name="brand_on_primary_container">#1A237E</color>
+    <color name="brand_secondary">#00897B</color>
+    <color name="brand_secondary_container">#E0F2F1</color>
+
+    <!-- Surface & Text -->
+    <color name="surface_bg">#F6F8FC</color>
+    <color name="card_bg">#FFFFFF</color>
+    <color name="text_primary">#1F2937</color>
+    <color name="text_secondary">#6B7280</color>
+    <color name="divider_color">#E5E7EB</color>
+
+    <!-- Check-in Status Colors -->
+    <color name="status_done">#2E7D32</color>
+    <color name="status_done_bg">#E8F5E9</color>
+    <color name="status_leave">#ED6C02</color>
+    <color name="status_leave_bg">#FFF3E0</color>
+    <color name="status_missed">#9CA3AF</color>
+    <color name="status_missed_bg">#F3F4F6</color>
+    <color name="status_paused">#607D8B</color>
+    <color name="status_paused_bg">#ECEFF1</color>
+    <color name="status_danger">#D32F2F</color>
+
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

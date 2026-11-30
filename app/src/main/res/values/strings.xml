@@ -1,0 +1,123 @@
+<resources>
+    <string name="app_name">DoingCheck</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">主頁</string>
+    <string name="nav_list">習慣清單</string>
+    <string name="nav_settings">設定</string>
+
+    <!-- Common -->
+    <string name="save">儲存</string>
+    <string name="cancel">取消</string>
+    <string name="delete">刪除</string>
+    <string name="edit">編輯</string>
+    <string name="confirm">確定</string>
+    <string name="add">新增</string>
+    <string name="today">今天</string>
+    <string name="all">全部</string>
+
+    <!-- Home -->
+    <string name="default_nickname">習慣實踐者</string>
+    <string name="home_subtitle">每日一點累積，成就更好的自己</string>
+    <string name="home_empty_title">還沒有建立任何習慣</string>
+    <string name="home_empty_desc">點擊下方按鈕新增你的第一個打卡習慣，開始累積連續達成天數！</string>
+    <string name="home_empty_action">立即新增習慣</string>
+    <string name="no_habits_on_date">這一天沒有排程的習慣</string>
+    <string name="btn_checkin">打卡</string>
+    <string name="btn_checked">已完成</string>
+    <string name="btn_leave">請假</string>
+    <string name="btn_leaved">已請假</string>
+    <string name="streak_format">連續 %d 天</string>
+    <string name="toast_checked_in">已完成「%1$s」打卡！連續 %2$d 天</string>
+    <string name="toast_unchecked">已取消「%s」打卡</string>
+    <string name="toast_leaved">已為「%s」標記請假（不中斷連續天數）</string>
+    <string name="future_checkin_blocked_title">無法提前打卡</string>
+    <string name="future_checkin_blocked_msg">尚未到達 %s，無法提前進行打卡！</string>
+    <string name="delete_habit_title">移除習慣</string>
+    <string name="delete_habit_message">確定要移除「%s」嗎？此習慣的所有歷史打卡紀錄也會一併刪除。</string>
+    <string name="snackbar_deleted">已移除習慣「%s」</string>
+    <string name="profile_dialog_title">個人帳號資訊</string>
+    <string name="profile_nickname_hint">輸入顯示暱稱</string>
+    <string name="profile_total_checkins">累計完成打卡：%d 次</string>
+    <string name="profile_cloud_hint">Google 帳號登入與雲端同步將於 Phase 2 開放</string>
+
+    <!-- List -->
+    <string name="list_title">全部習慣清單</string>
+    <string name="show_paused">顯示暫停中</string>
+    <string name="paused_badge">暫停中</string>
+    <string name="sort_label">排序：</string>
+
+    <!-- Detail -->
+    <string name="detail_title">習慣詳情</string>
+    <string name="detail_since">開始日期：%s</string>
+    <string name="detail_period">打卡週期：%s</string>
+    <string name="detail_reason_empty">尚未填寫建立原因</string>
+    <string name="detail_completion_rate">本月完成率：%d%%</string>
+    <string name="detail_legend_done">已完成</string>
+    <string name="detail_legend_leave">請假</string>
+    <string name="detail_legend_missed">未完成</string>
+    <string name="detail_calendar_tip">點擊日期方格可補登打卡、請假或取消</string>
+    <string name="detail_date_action_title">調整 %s 紀錄</string>
+
+    <!-- Edit -->
+    <string name="edit_title_add">新增習慣</string>
+    <string name="edit_title_update">編輯習慣</string>
+    <string name="edit_name_hint">習慣名稱（必填，例如：喝水 2000ml）</string>
+    <string name="edit_name_required">請輸入習慣名稱</string>
+    <string name="edit_since_label">開始日期</string>
+    <string name="edit_period_label">打卡週期</string>
+    <string name="period_daily">每天</string>
+    <string name="period_weekly">每週指定星期幾</string>
+    <string name="edit_weekly_required">請至少選擇一天星期</string>
+    <string name="edit_reason_hint">建立原因／動機（選填）</string>
+    <string name="edit_categories_label">分類標籤（可複選）</string>
+    <string name="edit_add_category">+ 新增類別</string>
+    <string name="add_category_title">新增自訂類別</string>
+    <string name="add_category_hint">輸入類別名稱（如：閱讀、理財）</string>
+    <string name="edit_reminder_label">每日提醒通知</string>
+    <string name="edit_reminder_time">提醒時間：%1$02d:%2$02d</string>
+    <string name="edit_paused_label">暫停此習慣（暫停期間不中斷連續天數，也不提醒）</string>
+    <string name="toast_habit_saved">習慣已儲存</string>
+
+    <!-- Settings -->
+    <string name="settings_title">系統設定</string>
+    <string name="settings_global_reminder">開啟全部習慣提醒</string>
+    <string name="settings_global_reminder_desc">關閉後將暫停所有習慣的定時通知</string>
+    <string name="settings_font_size">字體大小</string>
+    <string name="settings_font_small">小</string>
+    <string name="settings_font_normal">標準</string>
+    <string name="settings_font_large">大</string>
+    <string name="settings_open_system_notif">開啟系統通知權限設定</string>
+    <string name="settings_about_title">關於 DoingCheck</string>
+    <string name="settings_about_desc">T08 習慣打卡追蹤 Phase 1（SQLite 本機版）\n支援每日／每週排程、請假不中斷、月曆熱區與提醒排程。</string>
+
+    <!-- Notification -->
+    <string name="notif_channel_name">習慣打卡提醒</string>
+    <string name="notif_channel_desc">在指定時間提醒您完成每日習慣打卡</string>
+    <string name="notif_title">該打卡囉：%s</string>
+    <string name="notif_body">別忘了完成今天的習慣，延續您的連續達成紀錄！</string>
+
+    <!-- String Arrays (Chapter 206 Resources) -->
+    <string-array name="default_categories">
+        <item>健康</item>
+        <item>學習</item>
+        <item>運動</item>
+        <item>生活</item>
+    </string-array>
+
+    <string-array name="sort_options">
+        <item>預設排序</item>
+        <item>連續天數（高到低）</item>
+        <item>名稱（A-Z）</item>
+    </string-array>
+
+    <string-array name="weekday_short_labels">
+        <item>一</item>
+        <item>二</item>
+        <item>三</item>
+        <item>四</item>
+        <item>五</item>
+        <item>六</item>
+        <item>日</item>
+    </string-array>
+</resources>
