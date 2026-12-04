@@ -35,6 +35,11 @@
             android:exported="false"
             android:parentActivityName=".ui.MainActivity" />
 
+        <activity
+            android:name=".ui.category.CategoryManageActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity" />
+
         <receiver
             android:name=".reminder.ReminderReceiver"
             android:exported="false" />

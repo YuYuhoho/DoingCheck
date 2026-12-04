@@ -19,6 +19,7 @@ import java.util.List;
 
 /**
  * Monthly heatmap calendar grid adapter for HabitDetailActivity (T08 B2 & Chapter 108).
+ * Colors: DONE (green), DONE_LATE (amber), LEAVE (blue), scheduled missed (light gray).
  */
 public class CalendarGridAdapter extends RecyclerView.Adapter<CalendarGridAdapter.CellViewHolder> {
 
@@ -74,6 +75,9 @@ public class CalendarGridAdapter extends RecyclerView.Adapter<CalendarGridAdapte
         holder.tvDay.setText(String.valueOf(cell.dayNumber));
         if (cell.status == CheckinStatus.DONE) {
             holder.tvDay.setBackgroundColor(ContextCompat.getColor(ctx, R.color.status_done));
+            holder.tvDay.setTextColor(Color.WHITE);
+        } else if (cell.status == CheckinStatus.DONE_LATE) {
+            holder.tvDay.setBackgroundColor(ContextCompat.getColor(ctx, R.color.status_done_late));
             holder.tvDay.setTextColor(Color.WHITE);
         } else if (cell.status == CheckinStatus.LEAVE) {
             holder.tvDay.setBackgroundColor(ContextCompat.getColor(ctx, R.color.status_leave));

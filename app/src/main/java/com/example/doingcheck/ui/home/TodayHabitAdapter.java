@@ -23,6 +23,7 @@ import java.util.List;
 
 /**
  * Adapter for daily check-in habit cards on HomeFragment (Chapter 108).
+ * Distinguishes DONE (on-time green), DONE_LATE (amber), and LEAVE (blue).
  */
 public class TodayHabitAdapter extends RecyclerView.Adapter<TodayHabitAdapter.HabitViewHolder> {
 
@@ -76,6 +77,10 @@ public class TodayHabitAdapter extends RecyclerView.Adapter<TodayHabitAdapter.Ha
         if (status == CheckinStatus.DONE) {
             holder.btnCheckin.setText(R.string.btn_checked);
             holder.btnCheckin.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(ctx, R.color.status_done)));
+            holder.btnCheckin.setTextColor(ContextCompat.getColor(ctx, R.color.white));
+        } else if (status == CheckinStatus.DONE_LATE) {
+            holder.btnCheckin.setText(R.string.btn_checked_late);
+            holder.btnCheckin.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(ctx, R.color.status_done_late)));
             holder.btnCheckin.setTextColor(ContextCompat.getColor(ctx, R.color.white));
         } else {
             holder.btnCheckin.setText(R.string.btn_checkin);

@@ -25,14 +25,18 @@
     <string name="no_habits_on_date">這一天沒有排程的習慣</string>
     <string name="btn_checkin">打卡</string>
     <string name="btn_checked">已完成</string>
+    <string name="btn_checked_late">不準時完成</string>
     <string name="btn_leave">請假</string>
     <string name="btn_leaved">已請假</string>
     <string name="streak_format">連續 %d 天</string>
     <string name="toast_checked_in">已完成「%1$s」打卡！連續 %2$d 天</string>
+    <string name="toast_checked_in_late">已完成「%1$s」（不準時，仍計入連續 %2$d 天）</string>
     <string name="toast_unchecked">已取消「%s」打卡</string>
     <string name="toast_leaved">已為「%s」標記請假（不中斷連續天數）</string>
     <string name="future_checkin_blocked_title">無法提前打卡</string>
     <string name="future_checkin_blocked_msg">尚未到達 %s，無法提前進行打卡！</string>
+    <string name="past_checkin_blocked_title">無法補登過去打卡</string>
+    <string name="past_checkin_blocked_msg">%s 已超過當天，過去日期無法再進行打卡！</string>
     <string name="delete_habit_title">移除習慣</string>
     <string name="delete_habit_message">確定要移除「%s」嗎？此習慣的所有歷史打卡紀錄也會一併刪除。</string>
     <string name="snackbar_deleted">已移除習慣「%s」</string>
@@ -53,10 +57,11 @@
     <string name="detail_period">打卡週期：%s</string>
     <string name="detail_reason_empty">尚未填寫建立原因</string>
     <string name="detail_completion_rate">本月完成率：%d%%</string>
-    <string name="detail_legend_done">已完成</string>
+    <string name="detail_legend_done">準時完成</string>
+    <string name="detail_legend_done_late">不準時</string>
     <string name="detail_legend_leave">請假</string>
     <string name="detail_legend_missed">未完成</string>
-    <string name="detail_calendar_tip">點擊日期方格可補登打卡、請假或取消</string>
+    <string name="detail_calendar_tip">點擊日期方格可調整紀錄（僅限當日進行打卡）</string>
     <string name="detail_date_action_title">調整 %s 紀錄</string>
 
     <!-- Edit -->
@@ -66,16 +71,27 @@
     <string name="edit_name_required">請輸入習慣名稱</string>
     <string name="edit_since_label">開始日期</string>
     <string name="edit_period_label">打卡週期</string>
-    <string name="period_daily">每天</string>
-    <string name="period_weekly">每週指定星期幾</string>
+    <string name="period_daily">每日</string>
+    <string name="period_weekly">每週</string>
+    <string name="period_monthly">每月</string>
+    <string name="mode_monthly_fixed">每月幾號（遇小月對齊月底）</string>
+    <string name="mode_monthly_nth_weekday">每月第幾個星期幾</string>
     <string name="edit_weekly_required">請至少選擇一天星期</string>
+    <string name="edit_monthly_days_required">請至少選擇一個每月日期</string>
+    <string name="edit_pick_month_days">選擇每月日期（1～31 號）</string>
+    <string name="edit_month_days_selected">每月 %s 號</string>
+    <string name="edit_target_time_label">打卡時間設定</string>
+    <string name="target_time_anytime">不定時（預設）</string>
+    <string name="target_time_fixed">明確時間（+30 分鐘寬限）</string>
+    <string name="edit_target_time_value">目標時間：%1$02d:%2$02d（寬限至 %3$02d:%4$02d）</string>
     <string name="edit_reason_hint">建立原因／動機（選填）</string>
     <string name="edit_categories_label">分類標籤（可複選）</string>
     <string name="edit_add_category">+ 新增類別</string>
     <string name="add_category_title">新增自訂類別</string>
     <string name="add_category_hint">輸入類別名稱（如：閱讀、理財）</string>
-    <string name="edit_reminder_label">每日提醒通知</string>
-    <string name="edit_reminder_time">提醒時間：%1$02d:%2$02d</string>
+    <string name="edit_reminder_label">啟用提醒通知（支援單日多個時段）</string>
+    <string name="edit_add_reminder_time">+ 新增提醒時間</string>
+    <string name="edit_reminder_required">已開啟提醒，請至少新增一個提醒時間</string>
     <string name="edit_paused_label">暫停此習慣（暫停期間不中斷連續天數，也不提醒）</string>
     <string name="toast_habit_saved">習慣已儲存</string>
 
@@ -88,12 +104,29 @@
     <string name="settings_font_normal">標準</string>
     <string name="settings_font_large">大</string>
     <string name="settings_open_system_notif">開啟系統通知權限設定</string>
+    <string name="settings_manage_categories_title">分類標籤管理</string>
+    <string name="settings_manage_categories_desc">新增或移除自訂習慣分類標籤</string>
+    <string name="settings_manage_categories_action">管理分類標籤</string>
     <string name="settings_about_title">關於 DoingCheck</string>
-    <string name="settings_about_desc">T08 習慣打卡追蹤 Phase 1（SQLite 本機版）\n支援每日／每週排程、請假不中斷、月曆熱區與提醒排程。</string>
+    <string name="settings_about_desc">DoingCheck 是一款幫助您建立與追蹤日常習慣的打卡工具。\n支援每日、每週指定星期與每月指定日期排程，可自由選擇不定時或設定明確目標時間（含準時與不準時標示），並提供請假不中斷連續紀錄、月曆完成率統計、自訂分類標籤管理與單日多時段提醒功能。</string>
+
+    <!-- Category Manage -->
+    <string name="cat_manage_title">分類標籤管理</string>
+    <string name="cat_manage_input_hint">輸入新分類名稱（如：閱讀、理財）</string>
+    <string name="cat_manage_empty_error">請輸入分類名稱</string>
+    <string name="cat_manage_duplicate_error">分類「%s」已經存在</string>
+    <string name="cat_manage_default_badge">預設</string>
+    <string name="cat_manage_usage_count">已套用於 %d 個習慣</string>
+    <string name="cat_manage_added">已新增分類「%s」</string>
+    <string name="cat_manage_deleted">已刪除分類「%s」</string>
+    <string name="cat_manage_default_protected_title">無法刪除預設分類</string>
+    <string name="cat_manage_default_protected_msg">「%s」為系統預設分類標籤，無法刪除。</string>
+    <string name="cat_manage_delete_confirm_title">刪除分類標籤</string>
+    <string name="cat_manage_delete_confirm_msg">確定要刪除分類「%1$s」嗎？\n此分類目前套用於 %2$d 個習慣，刪除後僅會移除這些習慣上的該標籤，不會影響習慣本身。</string>
 
     <!-- Notification -->
     <string name="notif_channel_name">習慣打卡提醒</string>
-    <string name="notif_channel_desc">在指定時間提醒您完成每日習慣打卡</string>
+    <string name="notif_channel_desc">在指定時間提醒您完成習慣打卡</string>
     <string name="notif_title">該打卡囉：%s</string>
     <string name="notif_body">別忘了完成今天的習慣，延續您的連續達成紀錄！</string>
 
@@ -119,5 +152,23 @@
         <item>五</item>
         <item>六</item>
         <item>日</item>
+    </string-array>
+
+    <string-array name="nth_week_labels">
+        <item>第 1 個</item>
+        <item>第 2 個</item>
+        <item>第 3 個</item>
+        <item>第 4 個</item>
+        <item>最後一個</item>
+    </string-array>
+
+    <string-array name="weekday_full_labels">
+        <item>週一</item>
+        <item>週二</item>
+        <item>週三</item>
+        <item>週四</item>
+        <item>週五</item>
+        <item>週六</item>
+        <item>週日</item>
     </string-array>
 </resources>

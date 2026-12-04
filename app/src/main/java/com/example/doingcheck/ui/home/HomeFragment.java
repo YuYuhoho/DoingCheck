@@ -22,10 +22,12 @@ import com.example.doingcheck.R;
 import com.example.doingcheck.data.HabitRepository;
 import com.example.doingcheck.model.CheckinStatus;
 import com.example.doingcheck.model.Habit;
+import com.example.doingcheck.model.HabitReminder;
 import com.example.doingcheck.reminder.ReminderScheduler;
 import com.example.doingcheck.ui.MainActivity;
 import com.example.doingcheck.util.DateUtils;
 import com.example.doingcheck.util.PrefsManager;
+import com.example.doingcheck.util.StreakCalculator;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.snackbar.Snackbar;
@@ -36,7 +38,8 @@ import java.util.Map;
 
 /**
  * HomeFragment: Account avatar & shortcut icons, 7-day calendar strip,
- * daily check-in/leave/edit/delete habit list, and empty state guide (C4-a).
+ * daily check-in (with on-time / late evaluation) / leave / edit / delete habit list,
+ * and empty state guide (C4-a).
  */
 public class HomeFragment extends Fragment implements MainActivity.Refreshable {
 
@@ -93,20 +96,6 @@ public class HomeFragment extends Fragment implements MainActivity.Refreshable {
         ivAvatar.setOnClickListener(profileClick);
         profileText.setOnClickListener(profileClick);
 
-        // Shortcut icons to other pages
-        view.findViewById(R.id.iv_shortcut_list).setOnClickListener(v -> {
-            if (getActivity() instanceof MainActivity) {
-                ((MainActivity) getActivity()).navigateToTab(R.id.nav_list);
-            }
-        });
-        view.findViewById(R.id.iv_shortcut_add).setOnClickListener(v -> openAddHabit());
-        view.findViewById(R.id.iv_shortcut_settings).setOnClickListener(v -> {
-            if (getActivity() instanceof MainActivity) {
-                ((MainActivity) getActivity()).navigateToTab(R.id.nav_settings);
-            }
-        });
-
-        // Week navigation
         view.findViewById(R.id.iv_prev_week).setOnClickListener(v -> {
             selectedDate = DateUtils.addDays(selectedDate, -7);
             refreshData();
@@ -120,7 +109,6 @@ public class HomeFragment extends Fragment implements MainActivity.Refreshable {
             refreshData();
         });
 
-        // Setup Week Calendar RecyclerView (7 columns)
         weekAdapter = new WeekCalendarAdapter(dateStr -> {
             selectedDate = dateStr;
             refreshData();
@@ -128,7 +116,6 @@ public class HomeFragment extends Fragment implements MainActivity.Refreshable {
         rvWeekCalendar.setLayoutManager(new GridLayoutManager(requireContext(), 7));
         rvWeekCalendar.setAdapter(weekAdapter);
 
-        // Setup Today Habits RecyclerView
         habitAdapter = new TodayHabitAdapter(new TodayHabitAdapter.OnHabitActionListener() {
             @Override
             public void onCheckinClick(Habit habit) {
@@ -231,7 +218,9 @@ public class HomeFragment extends Fragment implements MainActivity.Refreshable {
     }
 
     private void handleCheckinToggle(Habit habit) {
-        if (DateUtils.compare(selectedDate, DateUtils.today()) > 0) {
+        String today = DateUtils.today();
+        int cmp = DateUtils.compare(selectedDate, today);
+        if (cmp > 0) {
             new AlertDialog.Builder(requireContext())
                     .setTitle(R.string.future_checkin_blocked_title)
                     .setMessage(getString(R.string.future_checkin_blocked_msg, selectedDate))
@@ -239,17 +228,29 @@ public class HomeFragment extends Fragment implements MainActivity.Refreshable {
                     .show();
             return;
         }
+        if (cmp < 0) {
+            new AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.past_checkin_blocked_title)
+                    .setMessage(getString(R.string.past_checkin_blocked_msg, selectedDate))
+                    .setPositiveButton(R.string.confirm, null)
+                    .show();
+            return;
+        }
         CheckinStatus current = habit.getStatusOnDate();
-        if (current == CheckinStatus.DONE) {
+        if (current.isCompleted()) {
             repository.setCheckinStatus(habit.getId(), selectedDate, CheckinStatus.UNCHECKED);
             Toast.makeText(requireContext(),
                     getString(R.string.toast_unchecked, habit.getName()), Toast.LENGTH_SHORT).show();
         } else {
-            repository.setCheckinStatus(habit.getId(), selectedDate, CheckinStatus.DONE);
+            CheckinStatus resolved = StreakCalculator.resolveCompletionStatus(
+                    habit, selectedDate, today, DateUtils.currentHour(), DateUtils.currentMinute());
+            repository.setCheckinStatus(habit.getId(), selectedDate, resolved);
             Habit updated = repository.getHabitById(habit.getId(), selectedDate);
             int streak = updated != null ? updated.getCurrentStreak() : 1;
+            int toastRes = resolved == CheckinStatus.DONE_LATE
+                    ? R.string.toast_checked_in_late : R.string.toast_checked_in;
             Toast.makeText(requireContext(),
-                    getString(R.string.toast_checked_in, habit.getName(), streak), Toast.LENGTH_SHORT).show();
+                    getString(toastRes, habit.getName(), streak), Toast.LENGTH_SHORT).show();
         }
         refreshData();
     }
@@ -273,7 +274,8 @@ public class HomeFragment extends Fragment implements MainActivity.Refreshable {
                 .setTitle(R.string.delete_habit_title)
                 .setMessage(getString(R.string.delete_habit_message, habit.getName()))
                 .setPositiveButton(R.string.delete, (dialog, which) -> {
-                    ReminderScheduler.cancelHabitReminder(requireContext(), habit.getId());
+                    List<HabitReminder> reminders = repository.getRemindersForHabit(habit.getId());
+                    ReminderScheduler.cancelHabitReminders(requireContext(), habit.getId(), reminders);
                     repository.deleteHabit(habit.getId());
                     refreshData();
                     Snackbar.make(rootView,

@@ -33,4 +33,13 @@ public class DateUtilsTest {
         assertEquals("2026-11-30", week.get(0));
         assertEquals("2026-12-06", week.get(6));
     }
+
+    @Test
+    public void testGetNthWeekdayOfMonth() {
+        // Dec 2026: Dec 1 is Tue (2)
+        assertEquals(5, DateUtils.getNthWeekdayOfMonth(2026, 12, 1, 6));   // 1st Saturday
+        assertEquals(14, DateUtils.getNthWeekdayOfMonth(2026, 12, 2, 1));  // 2nd Monday
+        assertEquals(28, DateUtils.getNthWeekdayOfMonth(2026, 12, -1, 1)); // Last Monday
+        assertEquals(31, DateUtils.getNthWeekdayOfMonth(2026, 12, -1, 4)); // Last Thursday
+    }
 }

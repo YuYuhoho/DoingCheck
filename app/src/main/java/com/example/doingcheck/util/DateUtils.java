@@ -18,6 +18,14 @@ public final class DateUtils {
         return format(cal.get(Calendar.YEAR), cal.get(Calendar.MONTH) + 1, cal.get(Calendar.DAY_OF_MONTH));
     }
 
+    public static int currentHour() {
+        return Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
+    }
+
+    public static int currentMinute() {
+        return Calendar.getInstance().get(Calendar.MINUTE);
+    }
+
     public static String format(int year, int month1Based, int dayOfMonth) {
         return String.format(Locale.US, "%04d-%02d-%02d", year, month1Based, dayOfMonth);
     }
@@ -76,6 +84,27 @@ public final class DateUtils {
         cal.clear();
         cal.set(year, month1Based - 1, 1, 12, 0, 0);
         return cal.getActualMaximum(Calendar.DAY_OF_MONTH);
+    }
+
+    /**
+     * Returns day-of-month (1..31) for the nth occurrence of isoDow (1=Mon..7=Sun) in year/month.
+     * Supports nth in 1..4, or nth = -1 for the last occurrence of isoDow in that month.
+     */
+    public static int getNthWeekdayOfMonth(int year, int month1Based, int nth, int isoDow) {
+        if (isoDow < 1 || isoDow > 7) return -1;
+        int daysInMonth = getDaysInMonth(year, month1Based);
+        if (nth == -1) {
+            int lastDayIso = getDayOfWeekIso(format(year, month1Based, daysInMonth));
+            int diff = (lastDayIso - isoDow + 7) % 7;
+            return daysInMonth - diff;
+        }
+        if (nth >= 1 && nth <= 4) {
+            int firstDayIso = getDayOfWeekIso(format(year, month1Based, 1));
+            int offset = (isoDow - firstDayIso + 7) % 7;
+            int day = 1 + offset + (nth - 1) * 7;
+            return day <= daysInMonth ? day : -1;
+        }
+        return -1;
     }
 
     /**

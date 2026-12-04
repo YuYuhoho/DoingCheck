@@ -15,6 +15,7 @@ import androidx.fragment.app.Fragment;
 
 import com.example.doingcheck.R;
 import com.example.doingcheck.reminder.ReminderScheduler;
+import com.example.doingcheck.ui.category.CategoryManageActivity;
 import com.example.doingcheck.util.PrefsManager;
 import com.google.android.material.materialswitch.MaterialSwitch;
 
@@ -79,5 +80,9 @@ public class SettingsFragment extends Fragment {
             }
             startActivity(intent);
         });
+
+        // Explicit Intent to standalone CategoryManageActivity (Chapter 102)
+        view.findViewById(R.id.btn_manage_categories).setOnClickListener(v ->
+                startActivity(new Intent(requireContext(), CategoryManageActivity.class)));
     }
 }

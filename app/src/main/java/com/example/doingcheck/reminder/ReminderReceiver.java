@@ -8,13 +8,14 @@ import android.util.Log;
 import com.example.doingcheck.data.HabitRepository;
 import com.example.doingcheck.model.CheckinStatus;
 import com.example.doingcheck.model.Habit;
+import com.example.doingcheck.model.HabitReminder;
 import com.example.doingcheck.util.DateUtils;
 import com.example.doingcheck.util.PrefsManager;
 import com.example.doingcheck.util.StreakCalculator;
 
 /**
- * BroadcastReceiver triggered by AlarmManager for habit reminders.
- * Filters out paused habits, non-scheduled days, and already checked-in / leaved habits.
+ * BroadcastReceiver triggered by AlarmManager for a specific HabitReminder slot.
+ * Skips notifications if paused, not scheduled today, or already DONE / DONE_LATE / LEAVE.
  */
 public class ReminderReceiver extends BroadcastReceiver {
     private static final String TAG = "ReminderReceiver";
@@ -23,7 +24,8 @@ public class ReminderReceiver extends BroadcastReceiver {
     public void onReceive(Context context, Intent intent) {
         if (intent == null) return;
         long habitId = intent.getLongExtra(ReminderScheduler.EXTRA_HABIT_ID, -1L);
-        if (habitId <= 0) return;
+        long reminderId = intent.getLongExtra(ReminderScheduler.EXTRA_REMINDER_ID, -1L);
+        if (habitId <= 0 || reminderId <= 0) return;
 
         PrefsManager prefs = new PrefsManager(context);
         if (!prefs.isGlobalReminderEnabled()) {
@@ -34,7 +36,9 @@ public class ReminderReceiver extends BroadcastReceiver {
         HabitRepository repo = new HabitRepository(context);
         String today = DateUtils.today();
         Habit habit = repo.getHabitById(habitId, today);
-        if (habit == null || habit.isPaused() || !habit.isReminderEnabled()) {
+        HabitReminder reminder = repo.getReminderById(reminderId);
+        if (habit == null || reminder == null || habit.isPaused()
+                || !habit.isReminderEnabled() || !reminder.isEnabled()) {
             return;
         }
 
@@ -47,7 +51,7 @@ public class ReminderReceiver extends BroadcastReceiver {
             }
         }
 
-        // Schedule next day's alarm
-        ReminderScheduler.scheduleHabitReminder(context, habit);
+        // Schedule next day's alarm for this slot
+        ReminderScheduler.scheduleSingleReminder(context, habitId, reminder);
     }
 }

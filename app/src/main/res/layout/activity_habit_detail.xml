@@ -230,7 +230,7 @@
                         android:layout_marginTop="6dp"
                         android:nestedScrollingEnabled="false" />
 
-                    <!-- Legend -->
+                    <!-- Legend (4 statuses: On-time, Late, Leave, Missed) -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -239,10 +239,13 @@
                         android:orientation="horizontal">
 
                         <View android:layout_width="12dp" android:layout_height="12dp" android:background="@color/status_done" />
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_marginEnd="14dp" android:text="@string/detail_legend_done" android:textSize="12sp" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_marginEnd="10dp" android:text="@string/detail_legend_done" android:textSize="12sp" />
+
+                        <View android:layout_width="12dp" android:layout_height="12dp" android:background="@color/status_done_late" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_marginEnd="10dp" android:text="@string/detail_legend_done_late" android:textSize="12sp" />
 
                         <View android:layout_width="12dp" android:layout_height="12dp" android:background="@color/status_leave" />
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_marginEnd="14dp" android:text="@string/detail_legend_leave" android:textSize="12sp" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_marginEnd="10dp" android:text="@string/detail_legend_leave" android:textSize="12sp" />
 
                         <View android:layout_width="12dp" android:layout_height="12dp" android:background="@color/status_missed" />
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="@string/detail_legend_missed" android:textSize="12sp" />

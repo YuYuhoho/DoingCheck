@@ -17,6 +17,7 @@ import com.example.doingcheck.data.HabitRepository;
 import com.example.doingcheck.model.Category;
 import com.example.doingcheck.model.CheckinStatus;
 import com.example.doingcheck.model.Habit;
+import com.example.doingcheck.model.HabitReminder;
 import com.example.doingcheck.reminder.ReminderScheduler;
 import com.example.doingcheck.ui.BaseActivity;
 import com.example.doingcheck.ui.edit.HabitEditActivity;
@@ -178,14 +179,16 @@ public class HabitDetailActivity extends BaseActivity {
     }
 
     private void showDateActionDialog(CalendarGridAdapter.DayCell cell) {
-        if (cell.dateStr == null) return;
+        if (cell.dateStr == null || currentHabit == null) return;
         String[] options = {"標記已完成打卡", "標記請假（不中斷連續天數）", "清除紀錄（未完成）"};
         new AlertDialog.Builder(this)
                 .setTitle(getString(R.string.detail_date_action_title, cell.dateStr))
                 .setItems(options, (dialog, which) -> {
                     CheckinStatus newStatus = CheckinStatus.UNCHECKED;
                     if (which == 0) {
-                        if (DateUtils.compare(cell.dateStr, DateUtils.today()) > 0) {
+                        String today = DateUtils.today();
+                        int cmp = DateUtils.compare(cell.dateStr, today);
+                        if (cmp > 0) {
                             new AlertDialog.Builder(this)
                                     .setTitle(R.string.future_checkin_blocked_title)
                                     .setMessage(getString(R.string.future_checkin_blocked_msg, cell.dateStr))
@@ -193,7 +196,17 @@ public class HabitDetailActivity extends BaseActivity {
                                     .show();
                             return;
                         }
-                        newStatus = CheckinStatus.DONE;
+                        if (cmp < 0) {
+                            new AlertDialog.Builder(this)
+                                    .setTitle(R.string.past_checkin_blocked_title)
+                                    .setMessage(getString(R.string.past_checkin_blocked_msg, cell.dateStr))
+                                    .setPositiveButton(R.string.confirm, null)
+                                    .show();
+                            return;
+                        }
+                        newStatus = StreakCalculator.resolveCompletionStatus(
+                                currentHabit, cell.dateStr, today,
+                                DateUtils.currentHour(), DateUtils.currentMinute());
                     } else if (which == 1) {
                         newStatus = CheckinStatus.LEAVE;
                     }
@@ -213,7 +226,8 @@ public class HabitDetailActivity extends BaseActivity {
                 .setTitle(R.string.delete_habit_title)
                 .setMessage(getString(R.string.delete_habit_message, currentHabit.getName()))
                 .setPositiveButton(R.string.delete, (dialog, which) -> {
-                    ReminderScheduler.cancelHabitReminder(this, habitId);
+                    List<HabitReminder> reminders = repository.getRemindersForHabit(habitId);
+                    ReminderScheduler.cancelHabitReminders(this, habitId, reminders);
                     repository.deleteHabit(habitId);
                     setResult(RESULT_OK);
                     finish();
