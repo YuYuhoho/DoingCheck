@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="160dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Step 6: Settings & Finish Celebration Penguin -->
+    <path android:fillColor="#DCE1FA" android:pathData="M56,178a44,7 0 1,0 88,0a44,7 0 1,0 -88,0z" />
+    <path android:fillColor="#F59E0B" android:pathData="M64,169a14,6.5 0 1,0 28,0a14,6.5 0 1,0 -28,0z" />
+    <path android:fillColor="#F59E0B" android:pathData="M108,169a14,6.5 0 1,0 28,0a14,6.5 0 1,0 -28,0z" />
+
+    <!-- Both wings cheering -->
+    <group android:pivotX="56" android:pivotY="110" android:rotation="55">
+        <path android:fillColor="#26344F" android:pathData="M56,106 C41,112 32,128 40,138 C47,145 58,139 62,127 Z" />
+    </group>
+    <group android:pivotX="144" android:pivotY="110" android:rotation="-55">
+        <path android:fillColor="#26344F" android:pathData="M144,106 C159,112 168,128 160,138 C153,145 142,139 138,127 Z" />
+    </group>
+
+    <!-- Ahoge -->
+    <path android:pathData="M98,46 C92,28 106,16 116,24 C122,29 116,38 109,35 C104,33 105,27 110,27"
+        android:strokeColor="#2C3E60" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeWidth="4.6" />
+
+    <!-- Body & Belly -->
+    <path android:fillColor="#2C3E60"
+        android:pathData="M100,45 C129,45 146,62 147,90 C152,116 151,147 137,161 C127,170 114,172 100,172 C86,172 73,170 63,161 C49,147 48,116 53,90 C54,62 71,45 100,45 Z" />
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M100,72 C92,60 70,60 64,78 C60,90 64,100 68,106 C60,118 58,141 68,155 C76,165 88,167 100,167 C112,167 124,165 132,155 C142,141 140,118 132,106 C136,100 140,90 136,78 C130,60 108,60 100,72 Z" />
+
+    <!-- Cheeks -->
+    <path android:fillAlpha="0.65" android:fillColor="#FFA8B8" android:pathData="M65,97a8,4.8 0 1,0 16,0a8,4.8 0 1,0 -16,0z" />
+    <path android:fillAlpha="0.65" android:fillColor="#FFA8B8" android:pathData="M119,97a8,4.8 0 1,0 16,0a8,4.8 0 1,0 -16,0z" />
+
+    <!-- Happy winking/smiling eyes -->
+    <path android:pathData="M75,86 Q83,76 91,86" android:strokeColor="#1A233A" android:strokeLineCap="round" android:strokeWidth="3.6" />
+    <path android:fillColor="#1A233A" android:pathData="M112,84a5,5 0 1,0 10,0a5,5 0 1,0 -10,0z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M114,82a1.6,1.6 0 1,0 3.2,0a1.6,1.6 0 1,0 -3.2,0z" />
+
+    <!-- Happy beak -->
+    <path android:fillColor="#F59E0B" android:pathData="M91,94 Q100,89 109,94 Q104,105 100,105 Q96,105 91,94 Z" />
+
+    <!-- Gear badge + confetti stars -->
+    <path android:fillColor="#E0F2F1" android:pathData="M140,56a20,20 0 1,0 40,0a20,20 0 1,0 -40,0z" />
+    <path android:pathData="M152,56a8,8 0 1,0 16,0a8,8 0 1,0 -16,0z" android:strokeColor="#00897B" android:strokeWidth="4.2" />
+    <path android:fillColor="#F59E0B" android:pathData="M34,48 L37,55 L44,58 L37,61 L34,68 L31,61 L24,58 L31,55 Z" />
+    <path android:fillColor="#3F51B5" android:pathData="M48,30 L50,35 L55,37 L50,39 L48,44 L46,39 L41,37 L46,35 Z" />
+</vector>

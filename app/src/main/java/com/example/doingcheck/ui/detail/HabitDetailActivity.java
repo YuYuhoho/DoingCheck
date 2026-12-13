@@ -166,14 +166,15 @@ public class HabitDetailActivity extends BaseActivity {
         List<CalendarGridAdapter.DayCell> cells = new ArrayList<>();
         int offset = DateUtils.getFirstDayOffsetMonBased(displayYear, displayMonth);
         for (int i = 0; i < offset; i++) {
-            cells.add(new CalendarGridAdapter.DayCell(null, 0, false, CheckinStatus.UNCHECKED));
+            cells.add(new CalendarGridAdapter.DayCell(null, 0, false, false, CheckinStatus.UNCHECKED));
         }
         int daysInMonth = DateUtils.getDaysInMonth(displayYear, displayMonth);
         for (int day = 1; day <= daysInMonth; day++) {
             String dateStr = DateUtils.format(displayYear, displayMonth, day);
             boolean scheduled = StreakCalculator.isScheduledOn(currentHabit, dateStr);
+            boolean isPast = DateUtils.compare(dateStr, today) < 0;
             CheckinStatus status = records.getOrDefault(dateStr, CheckinStatus.UNCHECKED);
-            cells.add(new CalendarGridAdapter.DayCell(dateStr, day, scheduled, status));
+            cells.add(new CalendarGridAdapter.DayCell(dateStr, day, scheduled, isPast, status));
         }
         calendarAdapter.submitCells(cells);
     }

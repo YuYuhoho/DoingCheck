@@ -1,0 +1,1422 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="260dp"
+            android:height="260dp"
+            android:viewportWidth="240"
+            android:viewportHeight="240">
+
+            <!-- Comic radial burst lines (outer primary - indigo) -->
+            <path
+                android:name="burst_lines_primary"
+                android:pathData="M120,38 L120,10 M170,50 L194,26 M202,96 L232,86 M204,150 L232,164 M66,52 L42,28 M36,98 L8,88 M38,152 L10,166"
+                android:strokeColor="#3F51B5"
+                android:strokeLineCap="round"
+                android:strokeWidth="4.0"
+                android:trimPathEnd="0"
+                android:trimPathStart="0" />
+
+            <!-- Comic radial burst lines (secondary - green) -->
+            <path
+                android:name="burst_lines_secondary"
+                android:pathData="M148,40 L160,16 M192,72 L220,56 M196,126 L228,126 M88,42 L76,18 M46,74 L18,58 M42,128 L10,128"
+                android:strokeColor="#2E7D32"
+                android:strokeLineCap="round"
+                android:strokeWidth="3.2"
+                android:trimPathEnd="0"
+                android:trimPathStart="0" />
+
+            <!-- Soft ground shadow -->
+            <group
+                android:name="shadow_group"
+                android:pivotX="108"
+                android:pivotY="206"
+                android:scaleX="0.45"
+                android:scaleY="0.45">
+                <path
+                    android:fillColor="#DCE1FA"
+                    android:pathData="M60,206a48,8 0 1,0 96,0a48,8 0 1,0 -96,0z" />
+            </group>
+
+            <!-- Main penguin container (exaggerated squash-and-stretch + full body tilt + high leap) -->
+            <group
+                android:name="penguin_group"
+                android:pivotX="108"
+                android:pivotY="202"
+                android:rotation="0"
+                android:scaleX="0.72"
+                android:scaleY="1.28"
+                android:translateY="64">
+
+                <!-- Left foot (kicks/wobbles) -->
+                <group
+                    android:name="left_foot_group"
+                    android:pivotX="84"
+                    android:pivotY="197"
+                    android:rotation="0">
+                    <path
+                        android:fillColor="#F59E0B"
+                        android:pathData="M70,197a14,6.5 0 1,0 28,0a14,6.5 0 1,0 -28,0z" />
+                </group>
+
+                <!-- Right foot (kicks/wobbles) -->
+                <group
+                    android:name="right_foot_group"
+                    android:pivotX="132"
+                    android:pivotY="196"
+                    android:rotation="0">
+                    <path
+                        android:fillColor="#F59E0B"
+                        android:pathData="M118,196a14,6.5 0 1,0 28,0a14,6.5 0 1,0 -28,0z" />
+                </group>
+
+                <!-- Left wing (flaps wildly for balance) -->
+                <group
+                    android:name="left_wing_group"
+                    android:pivotX="64"
+                    android:pivotY="140"
+                    android:rotation="0">
+                    <path
+                        android:fillColor="#26344F"
+                        android:pathData="M64,136 C47,138 37,152 44,162 C50,170 62,166 69,154 Z" />
+                </group>
+
+                <!-- Prominent springy curly ahoge (呆毛) -->
+                <group
+                    android:name="ahoge_group"
+                    android:pivotX="106"
+                    android:pivotY="74"
+                    android:rotation="-34">
+                    <path
+                        android:pathData="M106,74 C100,56 114,44 124,52 C130,57 124,66 117,63 C112,61 113,55 118,55"
+                        android:strokeColor="#2C3E60"
+                        android:strokeLineCap="round"
+                        android:strokeLineJoin="round"
+                        android:strokeWidth="4.8" />
+                    <path
+                        android:pathData="M103,74 C96,64 90,64 86,68"
+                        android:strokeColor="#2C3E60"
+                        android:strokeLineCap="round"
+                        android:strokeWidth="3.2" />
+                </group>
+
+                <!-- Main penguin body -->
+                <path
+                    android:fillColor="#2C3E60"
+                    android:pathData="M108,73 C137,73 154,90 155,118 C160,144 159,175 145,189 C135,198 122,200 108,200 C94,200 81,198 71,189 C57,175 56,144 61,118 C62,90 79,73 108,73 Z" />
+
+                <!-- White face and belly -->
+                <path
+                    android:fillColor="#FFFFFF"
+                    android:pathData="M108,100 C100,88 78,88 72,106 C68,118 72,128 76,134 C68,146 66,169 76,183 C84,193 96,195 108,195 C120,195 132,193 140,183 C150,169 148,146 140,134 C144,128 148,118 144,106 C138,88 116,88 108,100 Z" />
+
+                <!-- Soft rosy cheeks -->
+                <path
+                    android:fillAlpha="0.55"
+                    android:fillColor="#FFA8B8"
+                    android:pathData="M73,125a7.8,4.6 0 1,0 15.6,0a7.8,4.6 0 1,0 -15.6,0z" />
+                <path
+                    android:fillAlpha="0.55"
+                    android:fillColor="#FFA8B8"
+                    android:pathData="M127.4,125a7.8,4.6 0 1,0 15.6,0a7.8,4.6 0 1,0 -15.6,0z" />
+
+                <!-- Deadpan dopey side-eye (stays hilariously calm through chaotic body motion!) -->
+                <group
+                    android:name="eyes_group"
+                    android:pivotX="108"
+                    android:pivotY="112"
+                    android:scaleY="1">
+                    <!-- Left eye -->
+                    <path
+                        android:fillColor="#FFFFFF"
+                        android:pathData="M83,112a8,8 0 1,0 16,0a8,8 0 1,0 -16,0z"
+                        android:strokeColor="#1A233A"
+                        android:strokeWidth="2.2" />
+                    <path
+                        android:fillColor="#1A233A"
+                        android:pathData="M90.5,112.5a3.2,3.2 0 1,0 6.4,0a3.2,3.2 0 1,0 -6.4,0z" />
+                    <path
+                        android:fillColor="#FFFFFF"
+                        android:pathData="M91.8,111.2a1.1,1.1 0 1,0 2.2,0a1.1,1.1 0 1,0 -2.2,0z" />
+                    <path
+                        android:pathData="M82.5,106 L99.5,106.5"
+                        android:strokeColor="#2C3E60"
+                        android:strokeLineCap="round"
+                        android:strokeWidth="2.2" />
+
+                    <!-- Right eye -->
+                    <path
+                        android:fillColor="#FFFFFF"
+                        android:pathData="M117,112a8,8 0 1,0 16,0a8,8 0 1,0 -16,0z"
+                        android:strokeColor="#1A233A"
+                        android:strokeWidth="2.2" />
+                    <path
+                        android:fillColor="#1A233A"
+                        android:pathData="M124.5,112.5a3.2,3.2 0 1,0 6.4,0a3.2,3.2 0 1,0 -6.4,0z" />
+                    <path
+                        android:fillColor="#FFFFFF"
+                        android:pathData="M125.8,111.2a1.1,1.1 0 1,0 2.2,0a1.1,1.1 0 1,0 -2.2,0z" />
+                    <path
+                        android:pathData="M116.5,106.5 L133.5,106"
+                        android:strokeColor="#2C3E60"
+                        android:strokeLineCap="round"
+                        android:strokeWidth="2.2" />
+                </group>
+
+                <!-- Cute dopey slightly open beak -->
+                <path
+                    android:fillColor="#F59E0B"
+                    android:pathData="M99,122 Q108,117 117,122 Q112,132 108,132 Q104,132 99,122 Z" />
+                <path
+                    android:fillColor="#D97706"
+                    android:pathData="M102.5,125 Q108,129.5 113.5,125 Q108,130.5 102.5,125 Z" />
+
+                <!-- Right wing (holds toothbrush, then slams phone!) -->
+                <group
+                    android:name="right_wing_group"
+                    android:pivotX="152"
+                    android:pivotY="140"
+                    android:rotation="0">
+                    <path
+                        android:fillColor="#26344F"
+                        android:pathData="M152,134 C167,140 176,156 168,166 C161,173 150,167 146,155 Z" />
+                </group>
+
+            </group>
+
+            <!-- ACT 1: Toothbrush & furious scrubbing FX -->
+            <group
+                android:name="toothbrush_group"
+                android:pivotX="132"
+                android:pivotY="126"
+                android:rotation="0"
+                android:scaleX="0"
+                android:scaleY="0"
+                android:translateX="0">
+                <path
+                    android:pathData="M114,126 L166,132"
+                    android:strokeColor="#00897B"
+                    android:strokeLineCap="round"
+                    android:strokeWidth="6.8" />
+                <path
+                    android:pathData="M138,129 L160,131"
+                    android:strokeColor="#80CBC4"
+                    android:strokeLineCap="round"
+                    android:strokeWidth="2.5" />
+                <path
+                    android:fillColor="#FFFFFF"
+                    android:pathData="M100,117 L117,119 L116,129 L99,127 Z"
+                    android:strokeColor="#3F51B5"
+                    android:strokeLineJoin="round"
+                    android:strokeWidth="2.0" />
+                <path
+                    android:pathData="M104,118 L103,127 M108,118 L107,128 M112,119 L111,128"
+                    android:strokeColor="#3F51B5"
+                    android:strokeWidth="1.4" />
+            </group>
+
+            <!-- Toothpaste foam bubbles -->
+            <group
+                android:name="foam_group"
+                android:pivotX="106"
+                android:pivotY="126"
+                android:scaleX="0"
+                android:scaleY="0">
+                <path
+                    android:fillColor="#FFFFFF"
+                    android:pathData="M86,124a7,7 0 1,0 14,0a7,7 0 1,0 -14,0z"
+                    android:strokeColor="#90CAF9"
+                    android:strokeWidth="1.8" />
+                <path
+                    android:fillColor="#FFFFFF"
+                    android:pathData="M96,116a5.2,5.2 0 1,0 10.4,0a5.2,5.2 0 1,0 -10.4,0z"
+                    android:strokeColor="#90CAF9"
+                    android:strokeWidth="1.6" />
+                <path
+                    android:fillColor="#FFFFFF"
+                    android:pathData="M114,130a6,6 0 1,0 12,0a6,6 0 1,0 -12,0z"
+                    android:strokeColor="#90CAF9"
+                    android:strokeWidth="1.6" />
+                <path
+                    android:fillColor="#E3F2FD"
+                    android:pathData="M76,112a3.8,3.8 0 1,0 7.6,0a3.8,3.8 0 1,0 -7.6,0z" />
+                <path
+                    android:fillColor="#E3F2FD"
+                    android:pathData="M126,114a3.5,3.5 0 1,0 7,0a3.5,3.5 0 1,0 -7,0z" />
+            </group>
+
+            <!-- Comic scrubbing swoosh lines -->
+            <path
+                android:name="brush_swoosh_lines"
+                android:pathData="M74,104 Q96,94 120,103 M122,144 Q146,152 170,141 M72,140 Q88,148 104,143"
+                android:strokeColor="#0288D1"
+                android:strokeLineCap="round"
+                android:strokeWidth="3.2"
+                android:trimPathEnd="0"
+                android:trimPathStart="0" />
+
+            <!-- Clean teeth "DING!" 4-point sparkles -->
+            <group
+                android:name="bling_group"
+                android:pivotX="118"
+                android:pivotY="118"
+                android:rotation="0"
+                android:scaleX="0"
+                android:scaleY="0">
+                <path
+                    android:fillColor="#F59E0B"
+                    android:pathData="M118,103 L121.5,114.5 L133,118 L121.5,121.5 L118,133 L114.5,121.5 L103,118 L114.5,114.5 Z" />
+                <path
+                    android:fillColor="#00897B"
+                    android:pathData="M92,106 L94.5,112.5 L101,115 L94.5,117.5 L92,124 L89.5,117.5 L83,115 L89.5,112.5 Z" />
+            </group>
+
+            <!-- ACT 2: Mini Smartphone with DoingCheck App UI -->
+            <group
+                android:name="phone_group"
+                android:pivotX="182"
+                android:pivotY="146"
+                android:rotation="24"
+                android:scaleX="0"
+                android:scaleY="0">
+                <path
+                    android:fillColor="#1F2937"
+                    android:pathData="M161,106 L203,106 C206.5,106 209,108.5 209,112 L209,180 C209,183.5 206.5,186 203,186 L161,186 C157.5,186 155,183.5 155,180 L155,112 C155,108.5 157.5,106 161,106 Z" />
+                <path
+                    android:fillColor="#F6F8FC"
+                    android:pathData="M160,113 L204,113 L204,178 L160,178 Z" />
+                <path
+                    android:fillColor="#3F51B5"
+                    android:pathData="M160,113 L204,113 L204,125 L160,125 Z" />
+                <path
+                    android:fillColor="#FFFFFF"
+                    android:pathData="M164,130 L200,130 L200,148 L164,148 Z"
+                    android:strokeColor="#C5CAE9"
+                    android:strokeWidth="1.2" />
+                <path
+                    android:fillColor="#E8F5E9"
+                    android:pathData="M168,134 L178,134 L178,144 L168,144 Z"
+                    android:strokeColor="#2E7D32"
+                    android:strokeWidth="1.4" />
+                <path
+                    android:pathData="M182,137 L196,137 M182,141 L192,141"
+                    android:strokeColor="#4B5563"
+                    android:strokeLineCap="round"
+                    android:strokeWidth="2.0" />
+                <path
+                    android:fillColor="#FFFFFF"
+                    android:pathData="M164,153 L200,153 L200,169 L164,169 Z"
+                    android:strokeColor="#E5E7EB"
+                    android:strokeWidth="1.2" />
+                <path
+                    android:pathData="M168,158 L175,158 L175,165 L168,165 Z"
+                    android:strokeColor="#9CA3AF"
+                    android:strokeWidth="1.2" />
+                <path
+                    android:pathData="M180,161 L195,161"
+                    android:strokeColor="#9CA3AF"
+                    android:strokeLineCap="round"
+                    android:strokeWidth="2.0" />
+                <path
+                    android:name="phone_check_path"
+                    android:pathData="M170,139 L172.5,142 L177,136"
+                    android:strokeColor="#2E7D32"
+                    android:strokeLineCap="round"
+                    android:strokeLineJoin="round"
+                    android:strokeWidth="2.6"
+                    android:trimPathEnd="0" />
+            </group>
+
+            <!-- Tap impact lines on phone screen -->
+            <path
+                android:name="tap_impact_lines"
+                android:pathData="M150,130 L138,123 M149,142 L135,142 M151,154 L139,161"
+                android:strokeColor="#F59E0B"
+                android:strokeLineCap="round"
+                android:strokeWidth="3.2"
+                android:trimPathEnd="0"
+                android:trimPathStart="0" />
+
+            <!-- Celebratory Green Check Badge popping above phone -->
+            <group
+                android:name="badge_group"
+                android:pivotX="182"
+                android:pivotY="74"
+                android:scaleX="0"
+                android:scaleY="0">
+                <path
+                    android:fillColor="#E8F5E9"
+                    android:pathData="M156,74a26,26 0 1,0 52,0a26,26 0 1,0 -52,0z" />
+                <path
+                    android:fillColor="#2E7D32"
+                    android:pathData="M162,74a20,20 0 1,0 40,0a20,20 0 1,0 -40,0z" />
+                <path
+                    android:name="badge_check_path"
+                    android:pathData="M171,74 L179,82 L194,65"
+                    android:strokeColor="#FFFFFF"
+                    android:strokeLineCap="round"
+                    android:strokeLineJoin="round"
+                    android:strokeWidth="4.6"
+                    android:trimPathEnd="0" />
+            </group>
+
+        </vector>
+    </aapt:attr>
+
+    <!-- Shadow scales dramatically with mochi squash & sky-high jump -->
+    <target android:name="shadow_group">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <set android:ordering="sequentially">
+                    <objectAnimator
+                        android:duration="240"
+                        android:propertyName="scaleX"
+                        android:valueFrom="0.45"
+                        android:valueTo="1.26"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="160"
+                        android:propertyName="scaleX"
+                        android:valueFrom="1.26"
+                        android:valueTo="1.0"
+                        android:valueType="floatType" />
+                    <!-- Anticipation squat widens shadow -> sky-high jump shrinks shadow -->
+                    <objectAnimator
+                        android:duration="140"
+                        android:propertyName="scaleX"
+                        android:startOffset="1360"
+                        android:valueFrom="1.0"
+                        android:valueTo="1.24"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="220"
+                        android:propertyName="scaleX"
+                        android:valueFrom="1.24"
+                        android:valueTo="0.52"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="200"
+                        android:propertyName="scaleX"
+                        android:valueFrom="0.52"
+                        android:valueTo="1.12"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="140"
+                        android:propertyName="scaleX"
+                        android:valueFrom="1.12"
+                        android:valueTo="1.0"
+                        android:valueType="floatType" />
+                </set>
+                <set android:ordering="sequentially">
+                    <objectAnimator
+                        android:duration="240"
+                        android:propertyName="scaleY"
+                        android:valueFrom="0.45"
+                        android:valueTo="1.1"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="160"
+                        android:propertyName="scaleY"
+                        android:valueFrom="1.1"
+                        android:valueTo="1.0"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="220"
+                        android:propertyName="scaleY"
+                        android:startOffset="1500"
+                        android:valueFrom="1.0"
+                        android:valueTo="0.55"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="200"
+                        android:propertyName="scaleY"
+                        android:valueFrom="0.55"
+                        android:valueTo="1.0"
+                        android:valueType="floatType" />
+                </set>
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- Main penguin: Mochi squash-and-stretch entrance -> exaggerated wobble brushing -> squat & sky-high jump! -->
+    <target android:name="penguin_group">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <!-- translateY: rocket up -> land -> squat -> sky-high leap -> land -->
+                <set android:ordering="sequentially">
+                    <objectAnimator
+                        android:duration="200"
+                        android:interpolator="@android:interpolator/decelerate_quad"
+                        android:propertyName="translateY"
+                        android:valueFrom="64"
+                        android:valueTo="-12"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="140"
+                        android:interpolator="@android:interpolator/accelerate_quad"
+                        android:propertyName="translateY"
+                        android:valueFrom="-12"
+                        android:valueTo="4"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="120"
+                        android:propertyName="translateY"
+                        android:valueFrom="4"
+                        android:valueTo="0"
+                        android:valueType="floatType" />
+                    <!-- Squat down before big leap -->
+                    <objectAnimator
+                        android:duration="140"
+                        android:propertyName="translateY"
+                        android:startOffset="1300"
+                        android:valueFrom="0"
+                        android:valueTo="6"
+                        android:valueType="floatType" />
+                    <!-- Sky-high jump! -->
+                    <objectAnimator
+                        android:duration="220"
+                        android:interpolator="@android:interpolator/decelerate_quad"
+                        android:propertyName="translateY"
+                        android:valueFrom="6"
+                        android:valueTo="-34"
+                        android:valueType="floatType" />
+                    <!-- Bouncy landing -->
+                    <objectAnimator
+                        android:duration="200"
+                        android:interpolator="@android:interpolator/accelerate_quad"
+                        android:propertyName="translateY"
+                        android:valueFrom="-34"
+                        android:valueTo="3"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="140"
+                        android:propertyName="translateY"
+                        android:valueFrom="3"
+                        android:valueTo="0"
+                        android:valueType="floatType" />
+                </set>
+
+                <!-- scaleX: stretched tall -> mochi wide squash -> brushing pulses -> big squat -> tall leap -> squash land -->
+                <set android:ordering="sequentially">
+                    <objectAnimator
+                        android:duration="200"
+                        android:propertyName="scaleX"
+                        android:valueFrom="0.72"
+                        android:valueTo="0.88"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="120"
+                        android:propertyName="scaleX"
+                        android:valueFrom="0.88"
+                        android:valueTo="1.24"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="120"
+                        android:propertyName="scaleX"
+                        android:valueFrom="1.24"
+                        android:valueTo="0.94"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="100"
+                        android:propertyName="scaleX"
+                        android:valueFrom="0.94"
+                        android:valueTo="1.0"
+                        android:valueType="floatType" />
+                    <!-- Elastic squash pulses while furiously brushing -->
+                    <objectAnimator
+                        android:duration="130"
+                        android:propertyName="scaleX"
+                        android:valueFrom="1.0"
+                        android:valueTo="1.08"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="130"
+                        android:propertyName="scaleX"
+                        android:valueFrom="1.08"
+                        android:valueTo="0.94"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="130"
+                        android:propertyName="scaleX"
+                        android:valueFrom="0.94"
+                        android:valueTo="1.08"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="130"
+                        android:propertyName="scaleX"
+                        android:valueFrom="1.08"
+                        android:valueTo="1.0"
+                        android:valueType="floatType" />
+                    <!-- Big squat -> tall jump -> mochi land -->
+                    <objectAnimator
+                        android:duration="140"
+                        android:propertyName="scaleX"
+                        android:startOffset="700"
+                        android:valueFrom="1.0"
+                        android:valueTo="1.24"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="220"
+                        android:propertyName="scaleX"
+                        android:valueFrom="1.24"
+                        android:valueTo="0.84"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="180"
+                        android:propertyName="scaleX"
+                        android:valueFrom="0.84"
+                        android:valueTo="1.16"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="140"
+                        android:propertyName="scaleX"
+                        android:valueFrom="1.16"
+                        android:valueTo="1.0"
+                        android:valueType="floatType" />
+                </set>
+
+                <!-- scaleY: inverse of scaleX for true cartoon volume preservation -->
+                <set android:ordering="sequentially">
+                    <objectAnimator
+                        android:duration="200"
+                        android:propertyName="scaleY"
+                        android:valueFrom="1.28"
+                        android:valueTo="1.14"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="120"
+                        android:propertyName="scaleY"
+                        android:valueFrom="1.14"
+                        android:valueTo="0.76"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="120"
+                        android:propertyName="scaleY"
+                        android:valueFrom="0.76"
+                        android:valueTo="1.08"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="100"
+                        android:propertyName="scaleY"
+                        android:valueFrom="1.08"
+                        android:valueTo="1.0"
+                        android:valueType="floatType" />
+                    <!-- Elastic squash pulses while brushing -->
+                    <objectAnimator
+                        android:duration="130"
+                        android:propertyName="scaleY"
+                        android:valueFrom="1.0"
+                        android:valueTo="0.92"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="130"
+                        android:propertyName="scaleY"
+                        android:valueFrom="0.92"
+                        android:valueTo="1.07"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="130"
+                        android:propertyName="scaleY"
+                        android:valueFrom="1.07"
+                        android:valueTo="0.92"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="130"
+                        android:propertyName="scaleY"
+                        android:valueFrom="0.92"
+                        android:valueTo="1.0"
+                        android:valueType="floatType" />
+                    <!-- Big squat -> tall jump -> mochi land -->
+                    <objectAnimator
+                        android:duration="140"
+                        android:propertyName="scaleY"
+                        android:startOffset="700"
+                        android:valueFrom="1.0"
+                        android:valueTo="0.74"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="220"
+                        android:propertyName="scaleY"
+                        android:valueFrom="0.74"
+                        android:valueTo="1.22"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="180"
+                        android:propertyName="scaleY"
+                        android:valueFrom="1.22"
+                        android:valueTo="0.86"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="140"
+                        android:propertyName="scaleY"
+                        android:valueFrom="0.86"
+                        android:valueTo="1.0"
+                        android:valueType="floatType" />
+                </set>
+
+                <!-- Whole-body exaggerated rocking during brushing + leaning into phone tap! -->
+                <set android:ordering="sequentially">
+                    <objectAnimator
+                        android:duration="110"
+                        android:propertyName="rotation"
+                        android:startOffset="420"
+                        android:valueFrom="0"
+                        android:valueTo="-14"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="110"
+                        android:propertyName="rotation"
+                        android:valueFrom="-14"
+                        android:valueTo="14"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="110"
+                        android:propertyName="rotation"
+                        android:valueFrom="14"
+                        android:valueTo="-14"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="110"
+                        android:propertyName="rotation"
+                        android:valueFrom="-14"
+                        android:valueTo="14"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="110"
+                        android:propertyName="rotation"
+                        android:valueFrom="14"
+                        android:valueTo="-10"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="120"
+                        android:propertyName="rotation"
+                        android:valueFrom="-10"
+                        android:valueTo="0"
+                        android:valueType="floatType" />
+                    <!-- Lean into phone tap -->
+                    <objectAnimator
+                        android:duration="180"
+                        android:propertyName="rotation"
+                        android:startOffset="420"
+                        android:valueFrom="0"
+                        android:valueTo="10"
+                        android:valueType="floatType" />
+                    <!-- Tilt playfully during sky-high leap -->
+                    <objectAnimator
+                        android:duration="260"
+                        android:propertyName="rotation"
+                        android:startOffset="180"
+                        android:valueFrom="10"
+                        android:valueTo="-8"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="220"
+                        android:propertyName="rotation"
+                        android:valueFrom="-8"
+                        android:valueTo="0"
+                        android:valueType="floatType" />
+                </set>
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- Feet waddling / kicking in sync with wobble and jump -->
+    <target android:name="left_foot_group">
+        <aapt:attr name="android:animation">
+            <set android:ordering="sequentially">
+                <objectAnimator
+                    android:duration="140"
+                    android:propertyName="rotation"
+                    android:startOffset="440"
+                    android:valueFrom="0"
+                    android:valueTo="-18"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="140"
+                    android:propertyName="rotation"
+                    android:valueFrom="-18"
+                    android:valueTo="14"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="140"
+                    android:propertyName="rotation"
+                    android:valueFrom="14"
+                    android:valueTo="-16"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="140"
+                    android:propertyName="rotation"
+                    android:valueFrom="-16"
+                    android:valueTo="0"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="220"
+                    android:propertyName="rotation"
+                    android:startOffset="900"
+                    android:valueFrom="0"
+                    android:valueTo="26"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="200"
+                    android:propertyName="rotation"
+                    android:valueFrom="26"
+                    android:valueTo="0"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="right_foot_group">
+        <aapt:attr name="android:animation">
+            <set android:ordering="sequentially">
+                <objectAnimator
+                    android:duration="140"
+                    android:propertyName="rotation"
+                    android:startOffset="440"
+                    android:valueFrom="0"
+                    android:valueTo="18"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="140"
+                    android:propertyName="rotation"
+                    android:valueFrom="18"
+                    android:valueTo="-14"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="140"
+                    android:propertyName="rotation"
+                    android:valueFrom="-14"
+                    android:valueTo="16"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="140"
+                    android:propertyName="rotation"
+                    android:valueFrom="16"
+                    android:valueTo="0"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="220"
+                    android:propertyName="rotation"
+                    android:startOffset="900"
+                    android:valueFrom="0"
+                    android:valueTo="-26"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="200"
+                    android:propertyName="rotation"
+                    android:valueFrom="-26"
+                    android:valueTo="0"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- Ahoge (呆毛) wild springy whipping -->
+    <target android:name="ahoge_group">
+        <aapt:attr name="android:animation">
+            <set android:ordering="sequentially">
+                <objectAnimator
+                    android:duration="200"
+                    android:propertyName="rotation"
+                    android:valueFrom="-34"
+                    android:valueTo="38"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="160"
+                    android:propertyName="rotation"
+                    android:valueFrom="38"
+                    android:valueTo="-22"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="120"
+                    android:propertyName="rotation"
+                    android:valueFrom="-22"
+                    android:valueTo="34"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="120"
+                    android:propertyName="rotation"
+                    android:valueFrom="34"
+                    android:valueTo="-34"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="120"
+                    android:propertyName="rotation"
+                    android:valueFrom="-34"
+                    android:valueTo="34"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="120"
+                    android:propertyName="rotation"
+                    android:valueFrom="34"
+                    android:valueTo="-26"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="160"
+                    android:propertyName="rotation"
+                    android:valueFrom="-26"
+                    android:valueTo="0"
+                    android:valueType="floatType" />
+                <!-- Whip wildly on check-in leap! -->
+                <objectAnimator
+                    android:duration="180"
+                    android:propertyName="rotation"
+                    android:startOffset="760"
+                    android:valueFrom="0"
+                    android:valueTo="42"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="180"
+                    android:propertyName="rotation"
+                    android:valueFrom="42"
+                    android:valueTo="-30"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="180"
+                    android:propertyName="rotation"
+                    android:valueFrom="-30"
+                    android:valueTo="12"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- Right wing: brush furiously -> slam phone -> victory raise -->
+    <target android:name="right_wing_group">
+        <aapt:attr name="android:animation">
+            <set android:ordering="sequentially">
+                <objectAnimator
+                    android:duration="140"
+                    android:propertyName="rotation"
+                    android:startOffset="320"
+                    android:valueFrom="0"
+                    android:valueTo="-78"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="100"
+                    android:propertyName="rotation"
+                    android:valueFrom="-78"
+                    android:valueTo="-50"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="100"
+                    android:propertyName="rotation"
+                    android:valueFrom="-50"
+                    android:valueTo="-80"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="100"
+                    android:propertyName="rotation"
+                    android:valueFrom="-80"
+                    android:valueTo="-50"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="100"
+                    android:propertyName="rotation"
+                    android:valueFrom="-50"
+                    android:valueTo="-78"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="140"
+                    android:propertyName="rotation"
+                    android:valueFrom="-78"
+                    android:valueTo="-10"
+                    android:valueType="floatType" />
+                <!-- Slam phone! -->
+                <objectAnimator
+                    android:duration="160"
+                    android:interpolator="@android:interpolator/accelerate_decelerate"
+                    android:propertyName="rotation"
+                    android:startOffset="500"
+                    android:valueFrom="-10"
+                    android:valueTo="-58"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="140"
+                    android:propertyName="rotation"
+                    android:valueFrom="-58"
+                    android:valueTo="-34"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="200"
+                    android:interpolator="@android:interpolator/overshoot"
+                    android:propertyName="rotation"
+                    android:valueFrom="-34"
+                    android:valueTo="-76"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- Left wing frantic cartoon flapping -->
+    <target android:name="left_wing_group">
+        <aapt:attr name="android:animation">
+            <set android:ordering="sequentially">
+                <objectAnimator
+                    android:duration="160"
+                    android:propertyName="rotation"
+                    android:startOffset="340"
+                    android:valueFrom="0"
+                    android:valueTo="42"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="140"
+                    android:propertyName="rotation"
+                    android:valueFrom="42"
+                    android:valueTo="14"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="140"
+                    android:propertyName="rotation"
+                    android:valueFrom="14"
+                    android:valueTo="46"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="160"
+                    android:propertyName="rotation"
+                    android:valueFrom="46"
+                    android:valueTo="12"
+                    android:valueType="floatType" />
+                <!-- Big celebratory flap during sky-high leap -->
+                <objectAnimator
+                    android:duration="220"
+                    android:propertyName="rotation"
+                    android:startOffset="940"
+                    android:valueFrom="12"
+                    android:valueTo="62"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="200"
+                    android:propertyName="rotation"
+                    android:valueFrom="62"
+                    android:valueTo="18"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- ACT 1: Toothbrush furious scrubbing -->
+    <target android:name="toothbrush_group">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <set android:ordering="sequentially">
+                    <objectAnimator
+                        android:duration="120"
+                        android:interpolator="@android:interpolator/overshoot"
+                        android:propertyName="scaleX"
+                        android:startOffset="320"
+                        android:valueFrom="0"
+                        android:valueTo="1.05"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="120"
+                        android:propertyName="scaleX"
+                        android:startOffset="600"
+                        android:valueFrom="1.05"
+                        android:valueTo="0"
+                        android:valueType="floatType" />
+                </set>
+                <set android:ordering="sequentially">
+                    <objectAnimator
+                        android:duration="120"
+                        android:interpolator="@android:interpolator/overshoot"
+                        android:propertyName="scaleY"
+                        android:startOffset="320"
+                        android:valueFrom="0"
+                        android:valueTo="1.05"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="120"
+                        android:propertyName="scaleY"
+                        android:startOffset="600"
+                        android:valueFrom="1.05"
+                        android:valueTo="0"
+                        android:valueType="floatType" />
+                </set>
+                <set android:ordering="sequentially">
+                    <objectAnimator
+                        android:duration="100"
+                        android:propertyName="translateX"
+                        android:startOffset="420"
+                        android:valueFrom="0"
+                        android:valueTo="-16"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="100"
+                        android:propertyName="translateX"
+                        android:valueFrom="-16"
+                        android:valueTo="14"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="100"
+                        android:propertyName="translateX"
+                        android:valueFrom="14"
+                        android:valueTo="-16"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="100"
+                        android:propertyName="translateX"
+                        android:valueFrom="-16"
+                        android:valueTo="14"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="100"
+                        android:propertyName="translateX"
+                        android:valueFrom="14"
+                        android:valueTo="-12"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="100"
+                        android:propertyName="translateX"
+                        android:valueFrom="-12"
+                        android:valueTo="0"
+                        android:valueType="floatType" />
+                </set>
+                <set android:ordering="sequentially">
+                    <objectAnimator
+                        android:duration="100"
+                        android:propertyName="rotation"
+                        android:startOffset="420"
+                        android:valueFrom="0"
+                        android:valueTo="-12"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="100"
+                        android:propertyName="rotation"
+                        android:valueFrom="-12"
+                        android:valueTo="12"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="100"
+                        android:propertyName="rotation"
+                        android:valueFrom="12"
+                        android:valueTo="-12"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="100"
+                        android:propertyName="rotation"
+                        android:valueFrom="-12"
+                        android:valueTo="12"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="100"
+                        android:propertyName="rotation"
+                        android:valueFrom="12"
+                        android:valueTo="0"
+                        android:valueType="floatType" />
+                </set>
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- Toothpaste foam bubbles -->
+    <target android:name="foam_group">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <set android:ordering="sequentially">
+                    <objectAnimator
+                        android:duration="160"
+                        android:interpolator="@android:interpolator/overshoot"
+                        android:propertyName="scaleX"
+                        android:startOffset="460"
+                        android:valueFrom="0"
+                        android:valueTo="1.15"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="160"
+                        android:propertyName="scaleX"
+                        android:valueFrom="1.15"
+                        android:valueTo="0.90"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="140"
+                        android:propertyName="scaleX"
+                        android:valueFrom="0.90"
+                        android:valueTo="1.20"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="140"
+                        android:propertyName="scaleX"
+                        android:valueFrom="1.20"
+                        android:valueTo="0"
+                        android:valueType="floatType" />
+                </set>
+                <set android:ordering="sequentially">
+                    <objectAnimator
+                        android:duration="160"
+                        android:interpolator="@android:interpolator/overshoot"
+                        android:propertyName="scaleY"
+                        android:startOffset="460"
+                        android:valueFrom="0"
+                        android:valueTo="1.15"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="160"
+                        android:propertyName="scaleY"
+                        android:valueFrom="1.15"
+                        android:valueTo="0.90"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="140"
+                        android:propertyName="scaleY"
+                        android:valueFrom="0.90"
+                        android:valueTo="1.20"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="140"
+                        android:propertyName="scaleY"
+                        android:valueFrom="1.20"
+                        android:valueTo="0"
+                        android:valueType="floatType" />
+                </set>
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- Comic scrubbing swoosh lines -->
+    <target android:name="brush_swoosh_lines">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:duration="280"
+                    android:propertyName="trimPathEnd"
+                    android:startOffset="440"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="300"
+                    android:propertyName="trimPathStart"
+                    android:startOffset="700"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- Clean teeth DING! sparkle -->
+    <target android:name="bling_group">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <set android:ordering="sequentially">
+                    <objectAnimator
+                        android:duration="140"
+                        android:interpolator="@android:interpolator/overshoot"
+                        android:propertyName="scaleX"
+                        android:startOffset="1020"
+                        android:valueFrom="0"
+                        android:valueTo="1.3"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="160"
+                        android:propertyName="scaleX"
+                        android:valueFrom="1.3"
+                        android:valueTo="0"
+                        android:valueType="floatType" />
+                </set>
+                <set android:ordering="sequentially">
+                    <objectAnimator
+                        android:duration="140"
+                        android:interpolator="@android:interpolator/overshoot"
+                        android:propertyName="scaleY"
+                        android:startOffset="1020"
+                        android:valueFrom="0"
+                        android:valueTo="1.3"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="160"
+                        android:propertyName="scaleY"
+                        android:valueFrom="1.3"
+                        android:valueTo="0"
+                        android:valueType="floatType" />
+                </set>
+                <objectAnimator
+                    android:duration="300"
+                    android:propertyName="rotation"
+                    android:startOffset="1020"
+                    android:valueFrom="0"
+                    android:valueTo="55"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- ACT 2: Smartphone pops up dramatically -->
+    <target android:name="phone_group">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:duration="260"
+                    android:interpolator="@android:interpolator/overshoot"
+                    android:propertyName="scaleX"
+                    android:startOffset="1220"
+                    android:valueFrom="0"
+                    android:valueTo="1.0"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="260"
+                    android:interpolator="@android:interpolator/overshoot"
+                    android:propertyName="scaleY"
+                    android:startOffset="1220"
+                    android:valueFrom="0"
+                    android:valueTo="1.0"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="260"
+                    android:interpolator="@android:interpolator/decelerate_quad"
+                    android:propertyName="rotation"
+                    android:startOffset="1220"
+                    android:valueFrom="24"
+                    android:valueTo="-6"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- Tap impact lines on phone screen -->
+    <target android:name="tap_impact_lines">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:duration="150"
+                    android:propertyName="trimPathEnd"
+                    android:startOffset="1580"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="160"
+                    android:propertyName="trimPathStart"
+                    android:startOffset="1710"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- Green checkmark draws inside phone -->
+    <target android:name="phone_check_path">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="220"
+                android:interpolator="@android:interpolator/accelerate_decelerate"
+                android:propertyName="trimPathEnd"
+                android:startOffset="1640"
+                android:valueFrom="0"
+                android:valueTo="1"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+
+    <!-- Big Green Check Badge pops out above phone -->
+    <target android:name="badge_group">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:duration="280"
+                    android:interpolator="@android:interpolator/overshoot"
+                    android:propertyName="scaleX"
+                    android:startOffset="1820"
+                    android:valueFrom="0"
+                    android:valueTo="1.0"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="280"
+                    android:interpolator="@android:interpolator/overshoot"
+                    android:propertyName="scaleY"
+                    android:startOffset="1820"
+                    android:valueFrom="0"
+                    android:valueTo="1.0"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- White checkmark stroke inside big badge -->
+    <target android:name="badge_check_path">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="260"
+                android:interpolator="@android:interpolator/accelerate_decelerate"
+                android:propertyName="trimPathEnd"
+                android:startOffset="1940"
+                android:valueFrom="0"
+                android:valueTo="1"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+
+    <!-- Comic radial burst lines explode outward on check-in leap! -->
+    <target android:name="burst_lines_primary">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:duration="240"
+                    android:interpolator="@android:interpolator/decelerate_quad"
+                    android:propertyName="trimPathEnd"
+                    android:startOffset="1840"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="280"
+                    android:interpolator="@android:interpolator/accelerate_quad"
+                    android:propertyName="trimPathStart"
+                    android:startOffset="2040"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="burst_lines_secondary">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:duration="240"
+                    android:interpolator="@android:interpolator/decelerate_quad"
+                    android:propertyName="trimPathEnd"
+                    android:startOffset="1910"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="280"
+                    android:interpolator="@android:interpolator/accelerate_quad"
+                    android:propertyName="trimPathStart"
+                    android:startOffset="2110"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- One subtle deadpan blink after the huge chaotic leap -->
+    <target android:name="eyes_group">
+        <aapt:attr name="android:animation">
+            <set android:ordering="sequentially">
+                <objectAnimator
+                    android:duration="75"
+                    android:propertyName="scaleY"
+                    android:startOffset="2240"
+                    android:valueFrom="1.0"
+                    android:valueTo="0.1"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="95"
+                    android:propertyName="scaleY"
+                    android:valueFrom="0.1"
+                    android:valueTo="1.0"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+
+</animated-vector>

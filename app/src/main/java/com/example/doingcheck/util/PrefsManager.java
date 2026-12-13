@@ -17,6 +17,7 @@ public class PrefsManager {
     private static final String KEY_AVATAR_INDEX = "user_avatar_index";
     private static final String KEY_SORT_ORDER = "list_sort_order";
     private static final String KEY_SHOW_PAUSED = "show_paused_habits";
+    private static final String KEY_ONBOARDING_COMPLETED = "onboarding_completed";
 
     public static final float FONT_SMALL = 0.85f;
     public static final float FONT_NORMAL = 1.0f;
@@ -83,5 +84,13 @@ public class PrefsManager {
 
     public void setShowPausedHabits(boolean show) {
         prefs.edit().putBoolean(KEY_SHOW_PAUSED, show).apply();
+    }
+
+    public boolean isOnboardingCompleted() {
+        return prefs.getBoolean(KEY_ONBOARDING_COMPLETED, false);
+    }
+
+    public void setOnboardingCompleted(boolean completed) {
+        prefs.edit().putBoolean(KEY_ONBOARDING_COMPLETED, completed).apply();
     }
 }

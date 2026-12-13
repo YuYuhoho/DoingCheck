@@ -108,6 +108,28 @@
     <string name="settings_manage_categories_desc">新增或移除自訂習慣分類標籤</string>
     <string name="settings_manage_categories_action">管理分類標籤</string>
     <string name="settings_about_title">關於 DoingCheck</string>
+    <string name="settings_onboarding_title">介面使用引導</string>
+    <string name="settings_onboarding_desc">隨時由呆毛企鵝重新帶您認識主頁、清單與設定功能</string>
+    <string name="settings_onboarding_action">重新觀看介面引導</string>
+
+    <!-- Onboarding Guide -->
+    <string name="onboarding_skip">跳過引導</string>
+    <string name="onboarding_prev">上一步</string>
+    <string name="onboarding_next">下一步</string>
+    <string name="onboarding_finish">開始使用！</string>
+    <string name="onboarding_step_format">%1$d / %2$d</string>
+    <string name="onboarding_step1_title">哈囉！歡迎來到 DoingCheck</string>
+    <string name="onboarding_step1_desc">我是你的打卡小夥伴「呆毛企鵝」！接下來用 30 秒帶你快速認識各個功能，隨時也可以點右上角跳過喔。</string>
+    <string name="onboarding_step2_title">個人頭像與累計紀錄</string>
+    <string name="onboarding_step2_desc">點擊頂部頭像或暱稱，可以更換專屬頭像、修改顯示名稱，還能查看你目前的累計完成打卡次數！</string>
+    <string name="onboarding_step3_title">週曆簡易打卡表</string>
+    <string name="onboarding_step3_desc">左右切換週曆並點選日期即可檢視該日排程習慣；直接在卡片上點「打卡」或「請假」，請假不會中斷連續天數喔！</string>
+    <string name="onboarding_step4_title">快速新增習慣</string>
+    <string name="onboarding_step4_desc">點右下角的「＋」按鈕，就能建立新習慣，設定每日或每週固定星期、多重分類標籤以及每日定時提醒！</string>
+    <string name="onboarding_step5_title">習慣清單與月曆詳情</string>
+    <string name="onboarding_step5_desc">在習慣清單可以用分類標籤篩選、排序或查看暫停中的習慣；點擊任一習慣就能進入詳情頁檢視月曆熱區與本月完成率。</string>
+    <string name="onboarding_step6_title">個人化設定與重看引導</string>
+    <string name="onboarding_step6_desc">設定頁可切換整體提醒、調整全 App 字體大小與管理分類；以後想再看一次企鵝導覽，點這裡就能隨時重播囉！</string>
     <string name="settings_about_desc">DoingCheck 是一款幫助您建立與追蹤日常習慣的打卡工具。\n支援每日、每週指定星期與每月指定日期排程，可自由選擇不定時或設定明確目標時間（含準時與不準時標示），並提供請假不中斷連續紀錄、月曆完成率統計、自訂分類標籤管理與單日多時段提醒功能。</string>
 
     <!-- Category Manage -->

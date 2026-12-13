@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="160dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Step 4: Excited Penguin holding Plus (+) badge for FAB -->
+    <path android:fillColor="#DCE1FA" android:pathData="M56,178a44,7 0 1,0 88,0a44,7 0 1,0 -88,0z" />
+    <path android:fillColor="#F59E0B" android:pathData="M64,169a14,6.5 0 1,0 28,0a14,6.5 0 1,0 -28,0z" />
+    <path android:fillColor="#F59E0B" android:pathData="M108,169a14,6.5 0 1,0 28,0a14,6.5 0 1,0 -28,0z" />
+
+    <!-- Wings -->
+    <path android:fillColor="#26344F" android:pathData="M56,108 C40,112 31,126 38,136 C44,144 55,139 61,127 Z" />
+    <group android:pivotX="144" android:pivotY="112" android:rotation="-50">
+        <path android:fillColor="#26344F" android:pathData="M144,106 C159,112 168,128 160,138 C153,145 142,139 138,127 Z" />
+    </group>
+
+    <!-- Ahoge -->
+    <path android:pathData="M98,46 C92,28 106,16 116,24 C122,29 116,38 109,35 C104,33 105,27 110,27"
+        android:strokeColor="#2C3E60" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeWidth="4.6" />
+
+    <!-- Body & Belly -->
+    <path android:fillColor="#2C3E60"
+        android:pathData="M100,45 C129,45 146,62 147,90 C152,116 151,147 137,161 C127,170 114,172 100,172 C86,172 73,170 63,161 C49,147 48,116 53,90 C54,62 71,45 100,45 Z" />
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M100,72 C92,60 70,60 64,78 C60,90 64,100 68,106 C60,118 58,141 68,155 C76,165 88,167 100,167 C112,167 124,165 132,155 C142,141 140,118 132,106 C136,100 140,90 136,78 C130,60 108,60 100,72 Z" />
+
+    <!-- Cheeks -->
+    <path android:fillAlpha="0.65" android:fillColor="#FFA8B8" android:pathData="M65,97a8,4.8 0 1,0 16,0a8,4.8 0 1,0 -16,0z" />
+    <path android:fillAlpha="0.65" android:fillColor="#FFA8B8" android:pathData="M119,97a8,4.8 0 1,0 16,0a8,4.8 0 1,0 -16,0z" />
+
+    <!-- Sparkling star eyes -->
+    <path android:fillColor="#F59E0B" android:pathData="M83,76 L85.5,82 L91.5,84.5 L85.5,87 L83,93 L80.5,87 L74.5,84.5 L80.5,82 Z" />
+    <path android:fillColor="#F59E0B" android:pathData="M117,76 L119.5,82 L125.5,84.5 L119.5,87 L117,93 L114.5,87 L108.5,84.5 L114.5,82 Z" />
+
+    <!-- Open excited beak -->
+    <path android:fillColor="#F59E0B" android:pathData="M91,95 Q100,90 109,95 Q104,107 100,107 Q96,107 91,95 Z" />
+
+    <!-- Indigo Plus (+) FAB badge -->
+    <path android:fillColor="#DCE1FA" android:pathData="M136,60a24,24 0 1,0 48,0a24,24 0 1,0 -48,0z" />
+    <path android:fillColor="#3F51B5" android:pathData="M141,60a19,19 0 1,0 38,0a19,19 0 1,0 -38,0z" />
+    <path android:pathData="M160,50 L160,70 M150,60 L170,60" android:strokeColor="#FFFFFF" android:strokeLineCap="round" android:strokeWidth="4.4" />
+</vector>

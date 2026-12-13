@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="160dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Step 1: Welcome Waving Penguin -->
+    <path android:fillColor="#DCE1FA" android:pathData="M56,178a44,7 0 1,0 88,0a44,7 0 1,0 -88,0z" />
+    <path android:fillColor="#F59E0B" android:pathData="M64,169a14,6.5 0 1,0 28,0a14,6.5 0 1,0 -28,0z" />
+    <path android:fillColor="#F59E0B" android:pathData="M108,169a14,6.5 0 1,0 28,0a14,6.5 0 1,0 -28,0z" />
+
+    <!-- Left wing relaxed -->
+    <path android:fillColor="#26344F" android:pathData="M56,108 C40,112 31,126 38,136 C44,144 55,139 61,127 Z" />
+    <!-- Right wing raised high waving -->
+    <group android:pivotX="144" android:pivotY="106" android:rotation="-62">
+        <path android:fillColor="#26344F" android:pathData="M144,102 C161,106 171,122 162,133 C154,141 142,135 138,122 Z" />
+    </group>
+
+    <!-- Waving motion lines -->
+    <path android:pathData="M168,72 Q178,78 175,90" android:strokeColor="#F59E0B" android:strokeLineCap="round" android:strokeWidth="3.5" />
+    <path android:pathData="M177,64 Q189,73 185,88" android:strokeColor="#F59E0B" android:strokeLineCap="round" android:strokeWidth="3" />
+
+    <!-- Ahoge -->
+    <path android:pathData="M98,46 C92,28 106,16 116,24 C122,29 116,38 109,35 C104,33 105,27 110,27"
+        android:strokeColor="#2C3E60" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeWidth="4.6" />
+    <path android:pathData="M95,46 C88,36 82,36 78,40"
+        android:strokeColor="#2C3E60" android:strokeLineCap="round" android:strokeWidth="3.2" />
+
+    <!-- Body & Belly -->
+    <path android:fillColor="#2C3E60"
+        android:pathData="M100,45 C129,45 146,62 147,90 C152,116 151,147 137,161 C127,170 114,172 100,172 C86,172 73,170 63,161 C49,147 48,116 53,90 C54,62 71,45 100,45 Z" />
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M100,72 C92,60 70,60 64,78 C60,90 64,100 68,106 C60,118 58,141 68,155 C76,165 88,167 100,167 C112,167 124,165 132,155 C142,141 140,118 132,106 C136,100 140,90 136,78 C130,60 108,60 100,72 Z" />
+
+    <!-- Cheeks -->
+    <path android:fillAlpha="0.65" android:fillColor="#FFA8B8" android:pathData="M65,97a8,4.8 0 1,0 16,0a8,4.8 0 1,0 -16,0z" />
+    <path android:fillAlpha="0.65" android:fillColor="#FFA8B8" android:pathData="M119,97a8,4.8 0 1,0 16,0a8,4.8 0 1,0 -16,0z" />
+
+    <!-- Happy curved smiling eyes (^ ^) -->
+    <path android:pathData="M75,86 Q83,76 91,86" android:strokeColor="#1A233A" android:strokeLineCap="round" android:strokeWidth="3.6" />
+    <path android:pathData="M109,86 Q117,76 125,86" android:strokeColor="#1A233A" android:strokeLineCap="round" android:strokeWidth="3.6" />
+
+    <!-- Open happy beak -->
+    <path android:fillColor="#F59E0B" android:pathData="M91,93 Q100,88 109,93 Q104,105 100,105 Q96,105 91,93 Z" />
+    <path android:fillColor="#D97706" android:pathData="M94,96 Q100,102 106,96 Q100,103 94,96 Z" />
+
+    <!-- Little sparkle -->
+    <path android:fillColor="#F59E0B" android:pathData="M34,54 L37,62 L45,65 L37,68 L34,76 L31,68 L23,65 L31,62 Z" />
+</vector>

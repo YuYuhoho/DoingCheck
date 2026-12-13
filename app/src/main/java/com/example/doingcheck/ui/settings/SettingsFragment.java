@@ -84,5 +84,12 @@ public class SettingsFragment extends Fragment {
         // Explicit Intent to standalone CategoryManageActivity (Chapter 102)
         view.findViewById(R.id.btn_manage_categories).setOnClickListener(v ->
                 startActivity(new Intent(requireContext(), CategoryManageActivity.class)));
+
+        // Replay interactive onboarding tour anytime
+        view.findViewById(R.id.btn_replay_onboarding).setOnClickListener(v -> {
+            if (getActivity() instanceof com.example.doingcheck.ui.MainActivity) {
+                ((com.example.doingcheck.ui.MainActivity) getActivity()).startOnboardingTour();
+            }
+        });
     }
 }

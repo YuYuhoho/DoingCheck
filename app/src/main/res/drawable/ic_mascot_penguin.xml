@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Soft ground shadow -->
+    <path
+        android:fillColor="#DCE1FA"
+        android:pathData="M56,178a44,7 0 1,0 88,0a44,7 0 1,0 -88,0z" />
+
+    <!-- Feet -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M64,169a14,6.5 0 1,0 28,0a14,6.5 0 1,0 -28,0z" />
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M108,169a14,6.5 0 1,0 28,0a14,6.5 0 1,0 -28,0z" />
+
+    <!-- Left wing -->
+    <path
+        android:fillColor="#26344F"
+        android:pathData="M56,108 C40,112 31,126 38,136 C44,144 55,139 61,127 Z" />
+
+    <!-- Right wing (raised slightly) -->
+    <group
+        android:pivotX="144"
+        android:pivotY="112"
+        android:rotation="-44">
+        <path
+            android:fillColor="#26344F"
+            android:pathData="M144,106 C159,112 168,128 160,138 C153,145 142,139 138,127 Z" />
+    </group>
+
+    <!-- Prominent bouncy curly ahoge (呆毛) -->
+    <path
+        android:pathData="M98,46 C92,28 106,16 116,24 C122,29 116,38 109,35 C104,33 105,27 110,27"
+        android:strokeColor="#2C3E60"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="4.6" />
+    <path
+        android:pathData="M95,46 C88,36 82,36 78,40"
+        android:strokeColor="#2C3E60"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.2" />
+
+    <!-- Main penguin body -->
+    <path
+        android:fillColor="#2C3E60"
+        android:pathData="M100,45 C129,45 146,62 147,90 C152,116 151,147 137,161 C127,170 114,172 100,172 C86,172 73,170 63,161 C49,147 48,116 53,90 C54,62 71,45 100,45 Z" />
+
+    <!-- White face and belly -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M100,72 C92,60 70,60 64,78 C60,90 64,100 68,106 C60,118 58,141 68,155 C76,165 88,167 100,167 C112,167 124,165 132,155 C142,141 140,118 132,106 C136,100 140,90 136,78 C130,60 108,60 100,72 Z" />
+
+    <!-- Soft rosy cheeks -->
+    <path
+        android:fillAlpha="0.55"
+        android:fillColor="#FFA8B8"
+        android:pathData="M65,97a7.8,4.6 0 1,0 15.6,0a7.8,4.6 0 1,0 -15.6,0z" />
+    <path
+        android:fillAlpha="0.55"
+        android:fillColor="#FFA8B8"
+        android:pathData="M119.4,97a7.8,4.6 0 1,0 15.6,0a7.8,4.6 0 1,0 -15.6,0z" />
+
+    <!-- Unified dopey side-eye (harmonious round eyes glancing sideways + flat dopey top eyelids) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M75,84a8,8 0 1,0 16,0a8,8 0 1,0 -16,0z"
+        android:strokeColor="#1A233A"
+        android:strokeWidth="2.2" />
+    <path
+        android:fillColor="#1A233A"
+        android:pathData="M82.5,84.5a3.2,3.2 0 1,0 6.4,0a3.2,3.2 0 1,0 -6.4,0z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M83.8,83.2a1.1,1.1 0 1,0 2.2,0a1.1,1.1 0 1,0 -2.2,0z" />
+    <path
+        android:pathData="M74.5,78 L91.5,78.5"
+        android:strokeColor="#2C3E60"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.2" />
+
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M109,84a8,8 0 1,0 16,0a8,8 0 1,0 -16,0z"
+        android:strokeColor="#1A233A"
+        android:strokeWidth="2.2" />
+    <path
+        android:fillColor="#1A233A"
+        android:pathData="M116.5,84.5a3.2,3.2 0 1,0 6.4,0a3.2,3.2 0 1,0 -6.4,0z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M117.8,83.2a1.1,1.1 0 1,0 2.2,0a1.1,1.1 0 1,0 -2.2,0z" />
+    <path
+        android:pathData="M108.5,78.5 L125.5,78"
+        android:strokeColor="#2C3E60"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.2" />
+
+    <!-- Cute dopey slightly open beak -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M91,94 Q100,89 109,94 Q104,104 100,104 Q96,104 91,94 Z" />
+    <path
+        android:fillColor="#D97706"
+        android:pathData="M94.5,97 Q100,101.5 105.5,97 Q100,102.5 94.5,97 Z" />
+
+    <!-- Check-in badge -->
+    <path
+        android:fillColor="#E8F5E9"
+        android:pathData="M134,64a22,22 0 1,0 44,0a22,22 0 1,0 -44,0z" />
+    <path
+        android:fillColor="#2E7D32"
+        android:pathData="M139,64a17,17 0 1,0 34,0a17,17 0 1,0 -34,0z" />
+    <path
+        android:pathData="M147,64 L153,70 L165,57"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="4.0" />
+
+</vector>

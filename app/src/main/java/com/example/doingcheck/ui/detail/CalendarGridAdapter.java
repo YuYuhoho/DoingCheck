@@ -19,7 +19,8 @@ import java.util.List;
 
 /**
  * Monthly heatmap calendar grid adapter for HabitDetailActivity (T08 B2 & Chapter 108).
- * Colors: DONE (green), DONE_LATE (amber), LEAVE (blue), scheduled missed (light gray).
+ * Colors: DONE (green), DONE_LATE (amber), LEAVE (blue),
+ * past scheduled missed (red), today/future scheduled (light gray).
  */
 public class CalendarGridAdapter extends RecyclerView.Adapter<CalendarGridAdapter.CellViewHolder> {
 
@@ -27,12 +28,14 @@ public class CalendarGridAdapter extends RecyclerView.Adapter<CalendarGridAdapte
         public final String dateStr; // null for leading empty offset cells
         public final int dayNumber;
         public final boolean scheduled;
+        public final boolean past;
         public final CheckinStatus status;
 
-        public DayCell(String dateStr, int dayNumber, boolean scheduled, CheckinStatus status) {
+        public DayCell(String dateStr, int dayNumber, boolean scheduled, boolean past, CheckinStatus status) {
             this.dateStr = dateStr;
             this.dayNumber = dayNumber;
             this.scheduled = scheduled;
+            this.past = past;
             this.status = status;
         }
     }
@@ -81,6 +84,9 @@ public class CalendarGridAdapter extends RecyclerView.Adapter<CalendarGridAdapte
             holder.tvDay.setTextColor(Color.WHITE);
         } else if (cell.status == CheckinStatus.LEAVE) {
             holder.tvDay.setBackgroundColor(ContextCompat.getColor(ctx, R.color.status_leave));
+            holder.tvDay.setTextColor(Color.WHITE);
+        } else if (cell.scheduled && cell.past) {
+            holder.tvDay.setBackgroundColor(ContextCompat.getColor(ctx, R.color.status_danger));
             holder.tvDay.setTextColor(Color.WHITE);
         } else if (cell.scheduled) {
             holder.tvDay.setBackgroundColor(ContextCompat.getColor(ctx, R.color.status_missed_bg));
