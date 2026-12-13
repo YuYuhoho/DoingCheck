@@ -126,10 +126,20 @@
     <string name="onboarding_step3_desc">左右切換週曆並點選日期即可檢視該日排程習慣；直接在卡片上點「打卡」或「請假」，請假不會中斷連續天數喔！</string>
     <string name="onboarding_step4_title">快速新增習慣</string>
     <string name="onboarding_step4_desc">點右下角的「＋」按鈕，就能建立新習慣，設定每日或每週固定星期、多重分類標籤以及每日定時提醒！</string>
-    <string name="onboarding_step5_title">習慣清單與月曆詳情</string>
-    <string name="onboarding_step5_desc">在習慣清單可以用分類標籤篩選、排序或查看暫停中的習慣；點擊任一習慣就能進入詳情頁檢視月曆熱區與本月完成率。</string>
-    <string name="onboarding_step6_title">個人化設定與重看引導</string>
-    <string name="onboarding_step6_desc">設定頁可切換整體提醒、調整全 App 字體大小與管理分類；以後想再看一次企鵝導覽，點這裡就能隨時重播囉！</string>
+    <string name="onboarding_step5_title">試著切換到「習慣清單」吧！</string>
+    <string name="onboarding_step5_desc">請親手點擊下方亮起來的「習慣清單」分頁按鈕，跟我一起去看看所有習慣的整理功能！</string>
+    <string name="onboarding_step6_title">習慣清單與月曆詳情</string>
+    <string name="onboarding_step6_desc">在習慣清單可以用分類標籤篩選、排序或查看暫停中的習慣；點擊任一習慣就能進入詳情頁檢視月曆熱區與本月完成率。</string>
+    <string name="onboarding_step7_title">再點一下「設定」分頁！</string>
+    <string name="onboarding_step7_desc">請親手點擊下方亮起來的「設定」分頁按鈕，一起來看看各項個人化設定！</string>
+    <string name="onboarding_step8_title">提醒通知總開關</string>
+    <string name="onboarding_step8_desc">這裡可以一鍵開啟或暫停所有習慣的定時通知，也能直接跳轉系統設定檢查通知權限。</string>
+    <string name="onboarding_step9_title">全 App 字體大小調整</string>
+    <string name="onboarding_step9_desc">依照自己的閱讀習慣切換「小、標準、大」三種字體比例，切換後整個 App 會立即套用！</string>
+    <string name="onboarding_step10_title">自訂分類標籤管理</string>
+    <string name="onboarding_step10_desc">想新增、修改或整理習慣的分類標籤，可以從這裡進入獨立的分類管理頁面。</string>
+    <string name="onboarding_step11_title">隨時重看企鵝引導</string>
+    <string name="onboarding_step11_desc">之後忘記操作方式或想再看一次呆毛企鵝導覽，點這個按鈕就能隨時重播。準備好開始養成好習慣了嗎？</string>
     <string name="settings_about_desc">DoingCheck 是一款幫助您建立與追蹤日常習慣的打卡工具。\n支援每日、每週指定星期與每月指定日期排程，可自由選擇不定時或設定明確目標時間（含準時與不準時標示），並提供請假不中斷連續紀錄、月曆完成率統計、自訂分類標籤管理與單日多時段提醒功能。</string>
 
     <!-- Category Manage -->

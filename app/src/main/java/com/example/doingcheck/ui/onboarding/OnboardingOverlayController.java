@@ -45,9 +45,11 @@ public class OnboardingOverlayController {
         @StringRes final int descRes;
         final int cardPlacement;
         final int animStyle;
+        final boolean interactiveTargetAdvance;
 
         GuideStep(@IdRes int tabId, @IdRes int targetViewId, @DrawableRes int mascotDrawable,
-                  @StringRes int titleRes, @StringRes int descRes, int cardPlacement, int animStyle) {
+                  @StringRes int titleRes, @StringRes int descRes, int cardPlacement, int animStyle,
+                  boolean interactiveTargetAdvance) {
             this.tabId = tabId;
             this.targetViewId = targetViewId;
             this.mascotDrawable = mascotDrawable;
@@ -55,6 +57,7 @@ public class OnboardingOverlayController {
             this.descRes = descRes;
             this.cardPlacement = cardPlacement;
             this.animStyle = animStyle;
+            this.interactiveTargetAdvance = interactiveTargetAdvance;
         }
     }
 
@@ -74,17 +77,27 @@ public class OnboardingOverlayController {
 
     private final List<GuideStep> steps = Arrays.asList(
             new GuideStep(R.id.nav_home, 0, R.drawable.ic_penguin_guide_wave,
-                    R.string.onboarding_step1_title, R.string.onboarding_step1_desc, CARD_CENTER, 0),
+                    R.string.onboarding_step1_title, R.string.onboarding_step1_desc, CARD_CENTER, 0, false),
             new GuideStep(R.id.nav_home, R.id.home_profile_bar, R.drawable.ic_penguin_guide_profile,
-                    R.string.onboarding_step2_title, R.string.onboarding_step2_desc, CARD_BELOW, 1),
+                    R.string.onboarding_step2_title, R.string.onboarding_step2_desc, CARD_BELOW, 1, false),
             new GuideStep(R.id.nav_home, R.id.card_week_calendar, R.drawable.ic_penguin_guide_calendar,
-                    R.string.onboarding_step3_title, R.string.onboarding_step3_desc, CARD_BELOW, 2),
+                    R.string.onboarding_step3_title, R.string.onboarding_step3_desc, CARD_BELOW, 2, false),
             new GuideStep(R.id.nav_home, R.id.fab_add_habit, R.drawable.ic_penguin_guide_add,
-                    R.string.onboarding_step4_title, R.string.onboarding_step4_desc, CARD_ABOVE, 3),
+                    R.string.onboarding_step4_title, R.string.onboarding_step4_desc, CARD_ABOVE, 3, false),
+            new GuideStep(R.id.nav_home, R.id.nav_list, R.drawable.ic_penguin_guide_list,
+                    R.string.onboarding_step5_title, R.string.onboarding_step5_desc, CARD_ABOVE, 4, true),
             new GuideStep(R.id.nav_list, R.id.list_filter_section, R.drawable.ic_penguin_guide_list,
-                    R.string.onboarding_step5_title, R.string.onboarding_step5_desc, CARD_BELOW, 4),
+                    R.string.onboarding_step6_title, R.string.onboarding_step6_desc, CARD_BELOW, 4, false),
+            new GuideStep(R.id.nav_list, R.id.nav_settings, R.drawable.ic_penguin_guide_settings,
+                    R.string.onboarding_step7_title, R.string.onboarding_step7_desc, CARD_ABOVE, 5, true),
+            new GuideStep(R.id.nav_settings, R.id.card_settings_reminder, R.drawable.ic_penguin_guide_calendar,
+                    R.string.onboarding_step8_title, R.string.onboarding_step8_desc, CARD_BELOW, 2, false),
+            new GuideStep(R.id.nav_settings, R.id.card_settings_font, R.drawable.ic_penguin_guide_profile,
+                    R.string.onboarding_step9_title, R.string.onboarding_step9_desc, CARD_BELOW, 1, false),
+            new GuideStep(R.id.nav_settings, R.id.card_settings_categories, R.drawable.ic_penguin_guide_list,
+                    R.string.onboarding_step10_title, R.string.onboarding_step10_desc, CARD_ABOVE, 4, false),
             new GuideStep(R.id.nav_settings, R.id.card_onboarding_replay, R.drawable.ic_penguin_guide_settings,
-                    R.string.onboarding_step6_title, R.string.onboarding_step6_desc, CARD_ABOVE, 5)
+                    R.string.onboarding_step11_title, R.string.onboarding_step11_desc, CARD_ABOVE, 5, false)
     );
 
     private int currentStepIndex = 0;
@@ -161,7 +174,12 @@ public class OnboardingOverlayController {
         ivMascot.setImageResource(step.mascotDrawable);
 
         btnPrev.setVisibility(index == 0 ? View.INVISIBLE : View.VISIBLE);
-        btnNext.setText(index == steps.size() - 1 ? R.string.onboarding_finish : R.string.onboarding_next);
+        if (step.interactiveTargetAdvance) {
+            btnNext.setVisibility(View.GONE);
+        } else {
+            btnNext.setVisibility(View.VISIBLE);
+            btnNext.setText(index == steps.size() - 1 ? R.string.onboarding_finish : R.string.onboarding_next);
+        }
 
         playMascotAnimation(step.animStyle);
 
@@ -175,18 +193,29 @@ public class OnboardingOverlayController {
         if (!isShowing || activity.isFinishing() || activity.isDestroyed()) return;
 
         if (step.targetViewId == 0) {
+            spotlightView.setTargetTapListener(null);
             spotlightView.setTargetRect(null);
             positionCard(CARD_CENTER, null);
             return;
         }
 
-        // On Settings tab, scroll down to ensure the replay card is visible before measuring
+        // On Settings tab, scroll so the target sits at the opposite edge of the onboarding card
         if (step.tabId == R.id.nav_settings) {
             ScrollView sv = activity.findViewById(R.id.settings_scroll_view);
             View target = activity.findViewById(step.targetViewId);
             if (sv != null && target != null) {
-                sv.smoothScrollTo(0, target.getTop());
-                mainHandler.postDelayed(() -> measureAndApplySpotlight(step), 160L);
+                float density = activity.getResources().getDisplayMetrics().density;
+                int padPx = (int) (16f * density);
+                int scrollY;
+                if (step.cardPlacement == CARD_BELOW) {
+                    // Place target near top so card fits cleanly below
+                    scrollY = Math.max(0, target.getTop() - padPx);
+                } else {
+                    // Place target near bottom of viewport so card fits cleanly above
+                    scrollY = Math.max(0, target.getBottom() - sv.getHeight() + padPx);
+                }
+                sv.scrollTo(0, scrollY);
+                sv.post(() -> measureAndApplySpotlight(step));
                 return;
             }
         }
@@ -221,32 +250,84 @@ public class OnboardingOverlayController {
                 Math.min(overlayRoot.getHeight(), bottom)
         );
         spotlightView.setTargetRect(rect);
+        if (step.interactiveTargetAdvance && currentStepIndex + 1 < steps.size()) {
+            final int nextStep = currentStepIndex + 1;
+            spotlightView.setTargetTapListener(() -> showStep(nextStep));
+        } else {
+            spotlightView.setTargetTapListener(null);
+        }
         positionCard(step.cardPlacement, rect);
     }
 
-    private void positionCard(int placement, RectF targetRect) {
+    private void positionCard(int preferredPlacement, RectF targetRect) {
         FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) cardContainer.getLayoutParams();
         float density = activity.getResources().getDisplayMetrics().density;
         int marginH = (int) (20f * density);
-        int gap = (int) (12f * density);
+        int gap = (int) (10f * density);
+        int edgeMargin = (int) (12f * density);
+        int overlayW = overlayRoot.getWidth();
+        int overlayH = overlayRoot.getHeight();
 
-        if (placement == CARD_CENTER || targetRect == null) {
+        // Reset mascot size to default before measuring
+        int defaultMascotPx = (int) (128f * density);
+        LinearLayout.LayoutParams mascotLp = (LinearLayout.LayoutParams) ivMascot.getLayoutParams();
+        mascotLp.width = defaultMascotPx;
+        mascotLp.height = defaultMascotPx;
+        ivMascot.setLayoutParams(mascotLp);
+
+        if (preferredPlacement == CARD_CENTER || targetRect == null) {
             lp.gravity = Gravity.CENTER;
             lp.setMargins(marginH, 0, marginH, 0);
-        } else if (placement == CARD_BELOW) {
+            cardContainer.setLayoutParams(lp);
+            animateCardEntrance();
+            return;
+        }
+
+        // Measure actual card height (respecting dynamic fontScale!)
+        int widthSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, overlayW - marginH * 2), View.MeasureSpec.EXACTLY);
+        int heightSpec = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED);
+        cardContainer.measure(widthSpec, heightSpec);
+        int cardH = cardContainer.getMeasuredHeight();
+
+        int spaceAbove = Math.max(0, (int) targetRect.top - gap - edgeMargin);
+        int spaceBelow = Math.max(0, overlayH - (int) targetRect.bottom - gap - edgeMargin);
+
+        int placement = preferredPlacement;
+        if (placement == CARD_ABOVE && spaceAbove < cardH && spaceBelow > spaceAbove) {
+            placement = CARD_BELOW;
+        } else if (placement == CARD_BELOW && spaceBelow < cardH && spaceAbove > spaceBelow) {
+            placement = CARD_ABOVE;
+        }
+
+        int availableSpace = (placement == CARD_ABOVE) ? spaceAbove : spaceBelow;
+        if (cardH > availableSpace) {
+            // Shrink mascot smoothly if space is tight (e.g., large font scale or short screen)
+            int overflow = cardH - availableSpace;
+            int minMascotPx = (int) (72f * density);
+            int adjustedMascotPx = Math.max(minMascotPx, defaultMascotPx - overflow);
+            mascotLp.width = adjustedMascotPx;
+            mascotLp.height = adjustedMascotPx;
+            ivMascot.setLayoutParams(mascotLp);
+            cardContainer.measure(widthSpec, heightSpec);
+            cardH = cardContainer.getMeasuredHeight();
+        }
+
+        if (placement == CARD_BELOW) {
             lp.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
             int topMargin = (int) targetRect.bottom + gap;
-            int maxTop = Math.max(gap, overlayRoot.getHeight() - (int) (360f * density));
-            lp.setMargins(marginH, Math.min(topMargin, maxTop), marginH, 0);
+            int maxTop = Math.max(topMargin, overlayH - cardH - edgeMargin);
+            lp.setMargins(marginH, Math.min(topMargin, maxTop), marginH, edgeMargin);
         } else {
             lp.gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
-            int bottomMargin = overlayRoot.getHeight() - (int) targetRect.top + gap;
-            int maxBottom = Math.max(gap, overlayRoot.getHeight() - (int) (360f * density));
-            lp.setMargins(marginH, 0, marginH, Math.min(bottomMargin, maxBottom));
+            int bottomMargin = overlayH - (int) targetRect.top + gap;
+            int maxBottom = Math.max(bottomMargin, overlayH - cardH - edgeMargin);
+            lp.setMargins(marginH, edgeMargin, marginH, Math.min(bottomMargin, maxBottom));
         }
         cardContainer.setLayoutParams(lp);
+        animateCardEntrance();
+    }
 
-        // Subtle entrance pop for the card
+    private void animateCardEntrance() {
         cardContainer.setAlpha(0f);
         cardContainer.setScaleX(0.95f);
         cardContainer.setScaleY(0.95f);
@@ -362,6 +443,7 @@ public class OnboardingOverlayController {
                 .setDuration(200L)
                 .withEndAction(() -> {
                     overlayRoot.setVisibility(View.GONE);
+                    spotlightView.setTargetTapListener(null);
                     spotlightView.setTargetRect(null);
                 })
                 .start();

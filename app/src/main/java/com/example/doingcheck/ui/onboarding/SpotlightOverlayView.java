@@ -23,6 +23,8 @@ public class SpotlightOverlayView extends View {
     private final Path scrimPath = new Path();
     private RectF targetRect = null;
     private float cornerRadiusPx;
+    private Runnable targetTapListener = null;
+    private boolean touchStartedInsideTarget = false;
 
     public SpotlightOverlayView(Context context) {
         super(context);
@@ -56,6 +58,14 @@ public class SpotlightOverlayView extends View {
         invalidate();
     }
 
+    public void setTargetTapListener(@Nullable Runnable listener) {
+        this.targetTapListener = listener;
+        borderPaint.setColor(listener != null
+                ? Color.parseColor("#F59E0B")
+                : Color.parseColor("#FFFFFF"));
+        invalidate();
+    }
+
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
@@ -74,7 +84,22 @@ public class SpotlightOverlayView extends View {
 
     @Override
     public boolean onTouchEvent(MotionEvent event) {
-        // Consume all touches so nothing underneath the spotlight can be clicked
+        // Only allow tapping inside the highlighted target when an interactive step requests it;
+        // all other touches are strictly consumed so underlying buttons cannot be triggered.
+        if (targetTapListener != null && targetRect != null) {
+            float x = event.getX();
+            float y = event.getY();
+            if (event.getAction() == MotionEvent.ACTION_DOWN) {
+                touchStartedInsideTarget = targetRect.contains(x, y);
+            } else if (event.getAction() == MotionEvent.ACTION_UP) {
+                if (touchStartedInsideTarget && targetRect.contains(x, y)) {
+                    touchStartedInsideTarget = false;
+                    targetTapListener.run();
+                }
+            } else if (event.getAction() == MotionEvent.ACTION_CANCEL) {
+                touchStartedInsideTarget = false;
+            }
+        }
         return true;
     }
 }
